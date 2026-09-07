@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "authority": {
+    "maxIssuesPerIteration": 5,
+    "minimumConfidence": 0.7
+  },
+  "mapping": {
+    "allowedVisualIds": ["fixture-root", "fixture-child-a", "fixture-child-b"],
+    "allowedFigmaNodeIds": ["10:1", "10:2", "10:3"],
+    "allowedSelectors": [
+      "[data-visual-id=fixture-root]",
+      "[data-visual-id=fixture-child-a]",
+      "[data-visual-id=fixture-child-b]"
+    ]
+  }
+}

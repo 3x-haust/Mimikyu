@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-07T07:46:55.379Z",
+  "mapPath": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/designs/project-visual-map.json",
+  "render": {
+    "requestedViewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "documentClientWidth": 1920,
+    "scrollWidth": 1920,
+    "scrollHeight": 1080,
+    "overflowX": false,
+    "url": "http://localhost:3340/?screen=project-01"
+  },
+  "elements": [
+    {
+      "visualId": "project-01",
+      "figmaNodeId": "1345:231",
+      "selector": "[data-visual-id=project-01]",
+      "region": "project",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "main",
+      "text": "Mirim Pay2025 미림마이스터고등학교 IT SHOWDurationDescriptionField2025.04 - 06학교 매점 이용 편의를 위한 안면 인식 결제 시스템Mobile, Backend, FrontendTech Stack◆◉⚛◍●Key Contributions— 모바일, 프론트엔드와 백엔드의 API 연결— PostgreSQL기반 DB 설계— 얼굴인식, QR코드를 활용한 간편 결제 플로우GitHubhttps://github.com/3x-haust/2025_ITShow_MirimPay_Mobilehttps://github.com/3x-haust/2025_ITShow_MirimPay_Clienthttps://github.com/3x-haust/2025_ITShow_MirimPay_Server결제 수단 선택결제 수단을 선택해주세요 상품을 바구니에 찍어주세요결제 수단을 선택해주세요 상품 ⌕전체과자젤리음료수 03",
+      "visible": true,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgb(245, 245, 245)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "relative"
+      }
+    },
+    {
+      "visualId": "project-header",
+      "figmaNodeId": "I1345:231;1316:680",
+      "selector": "[data-visual-id=project-header]",
+      "region": "header",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "div",
+      "text": "Mirim Pay2025 미림마이스터고등학교 IT SHOW",
+      "visible": true,
+      "rect": {
+        "x": 148,
+        "y": 81,
+        "width": 590,
+        "height": 95
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "absolute"
+      }
+    },
+    {
+      "visualId": "project-title",
+      "figmaNodeId": "I1345:231;1316:681",
+      "selector": "[data-visual-id=project-title]",
+      "region": "header",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "h1",
+      "text": "Mirim Pay",
+      "visible": true,
+      "rect": {
+        "x": 148,
+        "y": 81,
+        "width": 590,
+        "height": 60
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "50px",
+        "fontWeight": "700",
+        "lineHeight": "59.668px",
+        "letterSpacing": "-1.5px",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "static"
+      }
+    },
+    {
+      "visualId": "project-meta",
+      "figmaNodeId": "I1345:231;1316:706",
+      "selector": "[data-visual-id=project-meta]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "div",
+      "text": "DurationDescriptionField2025.04 - 06학교 매점 이용 편의를 위한 안면 인식 결제 시스템Mobile, Backend, Frontend",
+      "visible": true,
+      "rect": {
+        "x": 148,
+        "y": 225,
+        "width": 590,
+        "height": 101
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "flex",
+        "position": "absolute"
+      }
+    },
+    {
+      "visualId": "project-stack",
+      "figmaNodeId": "I1345:231;1316:726",
+      "selector": "[data-visual-id=project-stack]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "div",
+      "text": "Tech Stack◆◉⚛◍●",
+      "visible": true,
+      "rect": {
+        "x": 148,
+        "y": 366,
+        "width": 586,
+        "height": 130
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "absolute"
+      }
+    },
+    {
+      "visualId": "project-contributions",
+      "figmaNodeId": "I1345:231;1316:691",
+      "selector": "[data-visual-id=project-contributions]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "div",
+      "text": "Key Contributions— 모바일, 프론트엔드와 백엔드의 API 연결— PostgreSQL기반 DB 설계— 얼굴인식, QR코드를 활용한 간편 결제 플로우",
+      "visible": true,
+      "rect": {
+        "x": 148,
+        "y": 585,
+        "width": 590,
+        "height": 167
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "absolute"
+      }
+    },
+    {
+      "visualId": "project-github",
+      "figmaNodeId": "I1345:231;1316:683",
+      "selector": "[data-visual-id=project-github]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "div",
+      "text": "GitHubhttps://github.com/3x-haust/2025_ITShow_MirimPay_Mobilehttps://github.com/3x-haust/2025_ITShow_MirimPay_Clienthttps://github.com/3x-haust/2025_ITShow_MirimPay_Server",
+      "visible": true,
+      "rect": {
+        "x": 148,
+        "y": 851,
+        "width": 590,
+        "height": 148
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "absolute"
+      }
+    },
+    {
+      "visualId": "project-device-stage",
+      "figmaNodeId": "I1345:231;1316:716",
+      "selector": "[data-visual-id=project-device-stage]",
+      "region": "asset",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "div",
+      "text": "결제 수단 선택결제 수단을 선택해주세요 상품을 바구니에 찍어주세요결제 수단을 선택해주세요 상품 ⌕전체과자젤리음료수",
+      "visible": true,
+      "rect": {
+        "x": 990,
+        "y": 282,
+        "width": 653,
+        "height": 677
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "absolute"
+      }
+    }
+  ],
+  "errors": []
+}

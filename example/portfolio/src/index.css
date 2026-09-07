@@ -1,0 +1,387 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/static/pretendard.css");
+@import "tailwindcss";
+
+:root {
+  font-family: Pretendard, Arial, sans-serif;
+  color: #000;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; min-width: 100%; min-height: 100%; }
+
+body { overflow-x: auto; background: #fff; }
+
+.cover {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+}
+
+.cover-line { position: absolute; z-index: 0; }
+.cover-line-top { left: -15px; top: 524px; width: 1935px; height: 3px; }
+.cover-line-bottom { left: -15px; top: 800px; width: 1935px; height: 3px; }
+.cover-line-left { left: 155px; top: 0; width: 3px; height: 1080px; }
+.cover-line-right { left: 1739px; top: 526px; width: 3px; height: 554px; }
+.cover-line-contact { left: 1234px; top: 527px; width: 3px; height: 274px; }
+
+.cover-title {
+  position: absolute;
+  left: 184px;
+  top: 293px;
+  z-index: 1;
+  white-space: nowrap;
+  font-family: Pretendard, Arial, sans-serif;
+  font-size: 274px;
+  font-weight: 600;
+  line-height: 246.6px;
+  letter-spacing: -57.54px;
+}
+
+.portfolio-mark {
+  position: absolute;
+  left: 1505px;
+  top: 86px;
+  width: 237px;
+  height: 89px;
+  z-index: 1;
+  border-top: 4.185px solid #000;
+  border-left: 4.185px solid #000;
+  color: #0d0d0d;
+  text-decoration: none;
+}
+
+.portfolio-mark span {
+  position: absolute;
+  display: block;
+  left: 26.22265625px;
+  top: 26.22314453125px;
+  width: 181px;
+  height: 35px;
+  white-space: nowrap;
+  font-family: Pretendard, Arial, sans-serif;
+  font-size: 46.497px;
+  font-weight: 800;
+  line-height: 34.873px;
+  letter-spacing: -1.3949px;
+  color: #0d0d0d;
+  text-align: right;
+}
+
+.cover-statement {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.statement-line { position: absolute; left: 0; top: 0; }
+.statement-lead {
+  position: absolute;
+  left: 224px;
+  top: 590.5px;
+  width: 379px;
+  height: 67px;
+  font-family: Pretendard, Arial, sans-serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 66.828125px;
+  letter-spacing: -2.8px;
+}
+.statement-highlight {
+  position: absolute;
+  left: 629px;
+  top: 576px;
+  display: block;
+  width: 309px;
+  height: 96px;
+  padding: 0;
+  background: #000;
+  color: #fff;
+  font-family: Inter, Pretendard, Arial, sans-serif;
+  font-size: 56.243px;
+  font-weight: 500;
+  line-height: 95.358px;
+  letter-spacing: -2.8121px;
+}
+.statement-highlight > span { display: block; position: absolute; left: 0; top: 0; width: 309px; height: 96px; }
+.cover-statement p {
+  position: absolute;
+  left: 224px;
+  top: 673px;
+  width: 834px;
+  height: 67px;
+  margin: 0;
+  font-family: Pretendard, Arial, sans-serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 66.828125px;
+  letter-spacing: -2.8px;
+}
+
+.cover-contact {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+.contact-name, .contact-links { position: absolute; left: 1359px; top: 0; display: block; }
+.contact-name-en, .contact-name > span:nth-child(2), .contact-links > span {
+  position: absolute;
+  left: 0;
+  width: 227px;
+  height: 35px;
+  white-space: nowrap;
+  font-family: Pretendard, Arial, sans-serif;
+  font-size: 29px;
+  line-height: 34.607421875px;
+  letter-spacing: -0.87px;
+}
+.contact-name-en { top: 554px; font-weight: 700; width: 193px; }
+.contact-name > span:nth-child(2) { top: 589px; font-weight: 400; width: 144px; }
+.contact-links > span { font-weight: 700; }
+.contact-links > span:first-child { top: 703px; }
+.contact-links > span:last-child { top: 738px; }
+.cover-contact p {
+  position: absolute;
+  left: 1359px;
+  top: 646px;
+  width: 265px;
+  height: 35px;
+  margin: 0;
+  white-space: nowrap;
+  font-family: Inter, Pretendard, Arial, sans-serif;
+  font-size: 29px;
+  line-height: 35.09659194946289px;
+  letter-spacing: -0.87px;
+}
+
+/* Project frame 1345:231. This is a separate URL-addressable slice so each
+   Figma frame can be measured at its native 1920×1080 export size. */
+.project-page {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #f5f5f5;
+  color: #000;
+  font-family: Pretendard, Arial, sans-serif;
+}
+
+.project-rule { position: absolute; background: #ebebeb; z-index: 0; }
+.project-rule-top { left: 0; top: 0; width: 1831px; height: 3px; }
+.project-rule-header { left: 0; top: 56px; width: 1831px; height: 3px; }
+.project-rule-footer { left: 0; top: 1022px; width: 1828px; height: 3px; }
+.project-rule-left { left: 84px; top: 0; width: 3px; height: 1080px; }
+.project-rule-mid { left: 799px; top: 201px; width: 3px; height: 886px; }
+.project-rule-right { left: 1828px; top: 0; width: 3px; height: 1080px; }
+
+.project-header,
+.project-meta,
+.project-stack,
+.project-contributions,
+.project-github { position: absolute; z-index: 1; left: 148px; }
+
+.project-header { top: 81px; width: 590px; height: 95px; }
+.project-header h1 {
+  margin: 0;
+  height: 60px;
+  white-space: nowrap;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 59.66796875px;
+  letter-spacing: -1.5px;
+}
+.project-header p {
+  margin: 5px 0 0;
+  white-space: nowrap;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 29.833984375px;
+  letter-spacing: -0.75px;
+  color: #3b3b3b;
+}
+
+.project-meta { top: 225px; width: 590px; height: 101px; display: flex; }
+.meta-labels, .meta-values { display: flex; flex-direction: column; gap: 10px; }
+.meta-labels { width: 119px; }
+.meta-labels b {
+  height: 27px;
+  white-space: nowrap;
+  color: #757575;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 27px;
+  letter-spacing: -1px;
+}
+.meta-values { width: 471px; }
+.meta-values span {
+  height: 27px;
+  white-space: nowrap;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 27.447265625px;
+  letter-spacing: -1.15px;
+}
+
+.project-stack { top: 366px; width: 586px; height: 130px; }
+.project-stack h2, .project-contributions h2, .project-github h2 {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 38.1875px;
+  letter-spacing: -0.96px;
+}
+.project-stack > .project-rule,
+.project-contributions > .project-rule,
+.project-github > .project-rule {
+  position: static;
+  width: 100%;
+  height: 3px;
+  margin-top: 4px;
+  background: #000;
+}
+.stack-icons { display: flex; align-items: center; gap: 34px; height: 67px; padding: 9px 6px; color: #40bde4; }
+.stack-icons b { display: block; font-family: Arial, sans-serif; font-size: 47px; line-height: 50px; }
+.stack-icons b:nth-child(2) { color: #e92958; }
+.stack-icons b:nth-child(3) { color: #48c9f3; }
+.stack-icons b:nth-child(4) { color: #215278; }
+.stack-icons b:nth-child(5) { color: #e9bd3b; }
+
+.project-contributions { top: 585px; width: 590px; height: 167px; }
+.project-contributions p {
+  margin: 17px 0 0;
+  white-space: nowrap;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 27.447265625px;
+  letter-spacing: -1.15px;
+}
+.project-contributions p + p { margin-top: 10px; }
+
+.project-github { top: 851px; width: 590px; height: 148px; }
+.project-github a {
+  display: block;
+  width: max-content;
+  margin-top: 17px;
+  color: #666;
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 23.8671875px;
+  text-decoration: underline;
+}
+.project-github a + a { margin-top: 5px; }
+
+.device-stage {
+  position: absolute;
+  left: 990px;
+  top: 282px;
+  width: 653px;
+  height: 677px;
+  z-index: 2;
+}
+.device-shadow { position: absolute; left: 82px; top: 530px; width: 540px; height: 95px; border-radius: 50%; background: rgba(0,0,0,.14); filter: blur(18px); }
+.fake-monitor {
+  position: absolute;
+  top: 0;
+  width: 305px;
+  height: 530px;
+  border: 6px solid #202020;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 38px 30px rgba(0,0,0,.16);
+}
+.fake-monitor-left { left: 0; }
+.fake-monitor-right { left: 354px; }
+.monitor-topbar { display: flex; align-items: center; gap: 10px; height: 39px; padding: 0 10px; border-bottom: 1px solid #ddd; }
+.green-dot { width: 23px; height: 23px; border-radius: 50%; background: #5fc39b; }
+.monitor-line { width: 95px; height: 8px; border-radius: 4px; background: #ededed; }
+.monitor-heading { margin: 25px 15px 0; font-size: 15px; font-weight: 700; }
+.monitor-copy { margin: 7px 15px 0; font-size: 11px; color: #888; }
+.monitor-card-row { display: flex; gap: 14px; margin: 42px 15px 0; }
+.monitor-card-row div { width: 123px; height: 108px; border: 2px solid #e1e1e1; border-radius: 15px; }
+.monitor-footer { position: absolute; bottom: 26px; left: 12px; right: 12px; display: flex; gap: 10px; }
+.monitor-footer span { height: 32px; flex: 1; border-radius: 9px; background: #d8d8d8; }
+.monitor-footer span:last-child { background: #4aaf77; }
+.fake-phone { position: absolute; left: 221px; top: 207px; width: 220px; height: 450px; overflow: hidden; border: 7px solid #161616; border-radius: 35px; background: #fff; box-shadow: 0 24px 30px rgba(0,0,0,.2); }
+.phone-notch { width: 76px; height: 17px; margin: 0 auto; border-radius: 0 0 12px 12px; background: #111; }
+.phone-title { display: flex; justify-content: space-between; padding: 17px 14px 8px; font-size: 13px; font-weight: 700; }
+.phone-tabs { display: flex; gap: 8px; padding: 0 10px 10px; font-size: 8px; color: #555; }
+.phone-tabs b { padding: 5px 8px; border-radius: 10px; background: #46af72; color: #fff; }
+.product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 10px; }
+.product-grid i { display: block; height: 90px; border-radius: 9px; background: linear-gradient(135deg,#eec9ca,#d8d8b6); }
+.product-grid i:nth-child(2) { background: linear-gradient(135deg,#d8b597,#c7d4a3); }
+.product-grid i:nth-child(3) { background: linear-gradient(135deg,#a9b8a1,#e0c079); }
+.product-grid i:nth-child(4) { background: linear-gradient(135deg,#e4ced1,#c4b3ca); }
+.phone-nav { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; justify-content: space-around; padding: 8px; border: 1px solid #e1e1e1; border-radius: 13px; background: #fff; }
+.phone-nav span, .phone-nav b { width: 10px; height: 10px; border-radius: 50%; background: #d7d7d7; }
+.phone-nav b { background: #4aaf77; }
+.project-page-number { position: absolute; right: 50px; bottom: 38px; z-index: 2; font-size: 30px; font-weight: 500; line-height: 35.80078125px; letter-spacing: -1.5px; }
+.project-back { position: absolute; left: 35px; bottom: 35px; z-index: 3; color: #000; font-size: 24px; text-decoration: none; }
+
+.thankyou-page {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #f5f5f5;
+  color: #000;
+  font-family: Pretendard, Arial, sans-serif;
+}
+.thankyou-line { position: absolute; z-index: 0; background: #e7e7e7; }
+.thankyou-line-top { left: 0; top: 0; width: 1935px; height: 3px; }
+.thankyou-line-one { left: 0; top: 196px; width: 1935px; height: 3px; }
+.thankyou-line-two { left: 0; top: 516px; width: 1935px; height: 3px; }
+.thankyou-line-left { left: 95px; top: 0; width: 3px; height: 1080px; }
+.thankyou-line-mid { left: 1331px; top: 0; width: 3px; height: 1080px; }
+.thankyou-line-right { left: 1814px; top: 0; width: 3px; height: 516px; }
+.thankyou-title {
+  position: absolute;
+  left: 187px;
+  top: 252px;
+  width: 611px;
+  height: 212px;
+  padding: 0 24px;
+  background: #000;
+  color: #fff;
+  white-space: nowrap;
+  font-size: 124.50856018066406px;
+  font-weight: 700;
+  line-height: 211.10140991210938px;
+  letter-spacing: -6.2254280090332035px;
+}
+.thankyou-face {
+  position: absolute;
+  left: 662px;
+  top: 676px;
+  width: 596px;
+  height: 247px;
+  white-space: nowrap;
+  font-size: 274px;
+  font-weight: 600;
+  line-height: 246.6px;
+  letter-spacing: -57.54px;
+}
+.thankyou-page .cover-contact { left: 0; top: 0; }
+.thankyou-page .cover-contact .contact-name,
+.thankyou-page .cover-contact .contact-links { left: 1452px; }
+.thankyou-page .cover-contact p { left: 1452px; }
+.thankyou-page .contact-name-en { top: 690px; }
+.thankyou-page .contact-name > span:nth-child(2) { top: 725px; }
+.thankyou-page .cover-contact p { top: 782px; }
+.thankyou-page .contact-links > span:first-child { top: 839px; }
+.thankyou-page .contact-links > span:last-child { top: 874px; }
+.thankyou-back { position: absolute; left: 42px; bottom: 35px; color: #000; font-size: 24px; text-decoration: none; }
+
+@media (max-width: 1920px) {
+  #root { width: 1920px; }
+}

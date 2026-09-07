@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "issues": [
+    {
+      "priority": 1,
+      "severity": "high",
+      "region": "fixture",
+      "figmaNodeId": "10:1",
+      "selector": "[data-visual-id=fixture-root]",
+      "type": "layout",
+      "expected": { "x": 100, "y": 200 },
+      "actual": { "x": 108, "y": 207 },
+      "delta": { "x": 8, "y": 7 },
+      "rootCause": "Both child elements share the same translated parent frame.",
+      "confidence": 0.94,
+      "recommendedChanges": [
+        {
+          "target": "[data-visual-id=fixture-root]",
+          "property": "left/top",
+          "from": "108px / 207px",
+          "to": "100px / 200px"
+        }
+      ],
+      "doNotChange": [
+        "fixture-child-a and fixture-child-b child offsets until the parent is re-measured"
+      ],
+      "affectedVisualIds": ["fixture-child-a", "fixture-child-b"],
+      "rootCauseScope": {
+        "kind": "shared-parent",
+        "selector": "[data-visual-id=fixture-root]"
+      }
+    }
+  ]
+}

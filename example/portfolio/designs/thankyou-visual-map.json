@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "elements": [
+    { "visualId": "thankyou", "figmaNodeId": "1609:1264", "selector": "[data-visual-id=thankyou]", "region": "thankyou", "source": { "file": "src/App.tsx" } },
+    { "visualId": "thankyou-title", "figmaNodeId": "1609:1276", "selector": "[data-visual-id=thankyou-title]", "region": "content", "source": { "file": "src/App.tsx" } }
+  ]
+}

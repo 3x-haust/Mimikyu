@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-07T07:38:26.961Z",
+  "mapPath": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/designs/project-visual-map.json",
+  "render": {
+    "requestedViewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "documentClientWidth": 1920,
+    "scrollWidth": 1920,
+    "scrollHeight": 1080,
+    "overflowX": false,
+    "url": "http://localhost:3340/"
+  },
+  "elements": [
+    {
+      "visualId": "project-01",
+      "figmaNodeId": "1345:231",
+      "selector": "[data-visual-id=project-01]",
+      "region": "project",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": false,
+      "matchCount": 0,
+      "error": "selector did not match an element"
+    },
+    {
+      "visualId": "project-header",
+      "figmaNodeId": "I1345:231;1316:680",
+      "selector": "[data-visual-id=project-header]",
+      "region": "header",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": false,
+      "matchCount": 0,
+      "error": "selector did not match an element"
+    },
+    {
+      "visualId": "project-title",
+      "figmaNodeId": "I1345:231;1316:681",
+      "selector": "[data-visual-id=project-title]",
+      "region": "header",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": false,
+      "matchCount": 0,
+      "error": "selector did not match an element"
+    },
+    {
+      "visualId": "project-meta",
+      "figmaNodeId": "I1345:231;1316:706",
+      "selector": "[data-visual-id=project-meta]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": false,
+      "matchCount": 0,
+      "error": "selector did not match an element"
+    },
+    {
+      "visualId": "project-stack",
+      "figmaNodeId": "I1345:231;1316:726",
+      "selector": "[data-visual-id=project-stack]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": false,
+      "matchCount": 0,
+      "error": "selector did not match an element"
+    },
+    {
+      "visualId": "project-contributions",
+      "figmaNodeId": "I1345:231;1316:691",
+      "selector": "[data-visual-id=project-contributions]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": false,
+      "matchCount": 0,
+      "error": "selector did not match an element"
+    },
+    {
+      "visualId": "project-github",
+      "figmaNodeId": "I1345:231;1316:683",
+      "selector": "[data-visual-id=project-github]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": false,
+      "matchCount": 0,
+      "error": "selector did not match an element"
+    },
+    {
+      "visualId": "project-device-stage",
+      "figmaNodeId": "I1345:231;1316:716",
+      "selector": "[data-visual-id=project-device-stage]",
+      "region": "asset",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": false,
+      "matchCount": 0,
+      "error": "selector did not match an element"
+    }
+  ],
+  "errors": [
+    {
+      "visualId": "project-01",
+      "selector": "[data-visual-id=project-01]",
+      "message": "selector did not match an element"
+    },
+    {
+      "visualId": "project-header",
+      "selector": "[data-visual-id=project-header]",
+      "message": "selector did not match an element"
+    },
+    {
+      "visualId": "project-title",
+      "selector": "[data-visual-id=project-title]",
+      "message": "selector did not match an element"
+    },
+    {
+      "visualId": "project-meta",
+      "selector": "[data-visual-id=project-meta]",
+      "message": "selector did not match an element"
+    },
+    {
+      "visualId": "project-stack",
+      "selector": "[data-visual-id=project-stack]",
+      "message": "selector did not match an element"
+    },
+    {
+      "visualId": "project-contributions",
+      "selector": "[data-visual-id=project-contributions]",
+      "message": "selector did not match an element"
+    },
+    {
+      "visualId": "project-github",
+      "selector": "[data-visual-id=project-github]",
+      "message": "selector did not match an element"
+    },
+    {
+      "visualId": "project-device-stage",
+      "selector": "[data-visual-id=project-device-stage]",
+      "message": "selector did not match an element"
+    }
+  ]
+}

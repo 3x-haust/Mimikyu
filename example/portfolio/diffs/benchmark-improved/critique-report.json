@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "valid": true,
+  "packet": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/packet.json",
+  "critique": "/Users/lyu/01_Project/01_Projects/Mimikyu/scripts/fixtures/cover-valid-critique.json",
+  "issueCount": 1,
+  "errors": []
+}

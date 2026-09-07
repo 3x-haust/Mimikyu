@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "issues": [
+    {
+      "priority": 4,
+      "severity": "low",
+      "region": "cover",
+      "figmaNodeId": "1344:26",
+      "selector": "[data-visual-id=cover-title]",
+      "type": "typography",
+      "expected": { "fontSize": 274, "letterSpacing": -57.54 },
+      "actual": { "fontSize": 274, "letterSpacing": -57.54 },
+      "delta": { "fontSize": 0, "letterSpacing": 0 },
+      "rootCause": "The mapped title geometry agrees with the Figma contract; remaining difference is rasterization-only noise.",
+      "confidence": 0.92,
+      "recommendedChanges": [
+        {
+          "target": "[data-visual-id=cover-title]",
+          "property": "source",
+          "from": "unchanged",
+          "to": "unchanged"
+        }
+      ],
+      "doNotChange": ["title geometry and font metrics while verify.ts remains at zero mismatches"]
+    }
+  ]
+}

@@ -156,6 +156,56 @@ npx tsx ../../scripts/verify.ts designs/figma-data.json --port 3334 --node-id 18
 npx tsx ../../scripts/mimikyu.ts --history
 ```
 
+### Read-only Visual Critic handoff
+
+For an opt-in, provider-neutral critic loop, add stable `data-visual-id`
+markers and a `designs/visual-map.json` file. The runner can then collect
+document-relative DOM geometry and computed styles, assemble one critic packet,
+and validate a JSON-only critique without allowing the critic to edit source:
+
+```bash
+npx tsx ../../scripts/mimikyu.ts designs/cover.png \
+  --width 1920 --height 1080 --port 3340 --skip-server \
+  --verify designs/cover-figma-data.json --node-id 1344:25 \
+  --visual-map designs/visual-map.json \
+  --figma-data designs/cover-figma-data.json \
+  --dom-output diffs/v1_dom.json \
+  --packet diffs/v1_critic-packet.json \
+  --critique ../../scripts/fixtures/cover-valid-critique.json \
+  --critique-output diffs/v1_critique-report.json
+```
+
+The packet is evidence, not authority. `compare.py` and `verify.ts` remain the
+pass/fail gates. A critic may propose at most five high-impact issues, each
+with mapped Figma/DOM references, numeric expected/actual/delta values,
+confidence of at least 0.7, explicit `doNotChange` fields, and a parent-scoped
+root cause when several children share the same offset. Use
+`visual-guard.ts --before BEFORE --after AFTER` to fail a regression without
+discarding unrelated worktree changes. The fixture contracts live in
+`scripts/fixtures/`.
+
+The screenshot helper accepts an optional fifth argument for a route/query,
+and the runner exposes the same capability through `--url-path`, so separate
+Figma frames can be measured at their native export size. The portfolio sample
+uses `?screen=cover`, `?screen=project-01`, and `?screen=thankyou`.
+
+### Controlled protocol replay
+
+To compare the original pixel loop with the mapped visual-critic handoff on
+the same target, run:
+
+```bash
+npx tsx scripts/benchmark-replay.ts
+```
+
+This command deliberately uses two separate app directories:
+`example/portfolio-baseline` is a rough build evaluated only by screenshot,
+`compare.py`, and `verify.ts`; `example/portfolio` is the mapped build evaluated
+with DOM evidence, a critic packet, critique validation, and structural verify.
+The JSON report is written to `example/portfolio/diffs/benchmark-replay.json`.
+It reports local wall time and measured fidelity/artifacts. Exact model-token
+billing is not exposed by the local replay, so the token value is left null.
+
 ---
 
 ## 🔍 How it works
@@ -231,6 +281,7 @@ eyeballing, no rounding.
 | `--bg-only` | Ignore text pixels; background/layout only |
 | `--side-by-side` | design \| screenshot \| heatmap side-by-side image |
 | `--iteration N` | Version tracking into `diffs/history.json` |
+| `--json-output FILE` | Persist the comparison report for packet/guard tooling |
 
 ---
 

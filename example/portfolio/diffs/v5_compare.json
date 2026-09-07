@@ -1,0 +1,27 @@
+{
+  "overall_match": 98.6,
+  "design_size": [
+    1920,
+    1080
+  ],
+  "screenshot_size": [
+    1920,
+    1080
+  ],
+  "threshold": 30,
+  "heatmap": "diffs/v5_diff_heatmap.png",
+  "overlay": "diffs/v5_diff_overlay.png",
+  "iteration": 5,
+  "regions": {
+    "top-left": 99.9,
+    "top-center": 99.9,
+    "top-right": 99.0,
+    "mid-left": 96.7,
+    "mid-center": 95.3,
+    "mid-right": 97.6,
+    "bot-left": 99.7,
+    "bot-center": 99.7,
+    "bot-right": 99.1
+  },
+  "report": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/v5_compare.json"
+}

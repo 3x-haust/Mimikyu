@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "elements": [
+    { "visualId": "project-01", "figmaNodeId": "1345:231", "selector": "[data-visual-id=project-01]", "region": "project", "source": { "file": "src/App.tsx" } },
+    { "visualId": "project-header", "figmaNodeId": "I1345:231;1316:680", "selector": "[data-visual-id=project-header]", "region": "header", "source": { "file": "src/App.tsx" } },
+    { "visualId": "project-title", "figmaNodeId": "I1345:231;1316:681", "selector": "[data-visual-id=project-title]", "region": "header", "source": { "file": "src/App.tsx" } },
+    { "visualId": "project-meta", "figmaNodeId": "I1345:231;1316:706", "selector": "[data-visual-id=project-meta]", "region": "content", "source": { "file": "src/App.tsx" } },
+    { "visualId": "project-stack", "figmaNodeId": "I1345:231;1316:726", "selector": "[data-visual-id=project-stack]", "region": "content", "source": { "file": "src/App.tsx" } },
+    { "visualId": "project-contributions", "figmaNodeId": "I1345:231;1316:691", "selector": "[data-visual-id=project-contributions]", "region": "content", "source": { "file": "src/App.tsx" } },
+    { "visualId": "project-github", "figmaNodeId": "I1345:231;1316:683", "selector": "[data-visual-id=project-github]", "region": "content", "source": { "file": "src/App.tsx" } },
+    { "visualId": "project-device-stage", "figmaNodeId": "I1345:231;1316:716", "selector": "[data-visual-id=project-device-stage]", "region": "asset", "source": { "file": "src/App.tsx" } }
+  ]
+}

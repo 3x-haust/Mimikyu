@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-07T12:12:56.525Z",
+  "controlledReplay": true,
+  "isolation": {
+    "baselineProject": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio-baseline",
+    "improvedProject": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio",
+    "separateBuilds": true,
+    "sameTargetReference": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/designs/cover.png"
+  },
+  "target": {
+    "fileKey": "3KULZpQdr4vnnAFFO42LEF",
+    "nodeId": "1344:25",
+    "viewport": [
+      1920,
+      1080
+    ]
+  },
+  "validity": {
+    "independentGroundTruth": "Figma export PNG and figma-data.json are shared external reference inputs; compare.py and verify.ts score them deterministically.",
+    "causalClaim": "not supported",
+    "confound": "The two apps are separately authored artifacts, and the replay does not blind or randomize model work; results compare this baseline/improved pair and instrumentation overhead, not a causal estimate of protocol uplift.",
+    "criticInput": "deterministic fixture, not model-generated telemetry"
+  },
+  "baseline": {
+    "protocol": "isolated rough build -> screenshot -> compare.py -> verify.ts",
+    "wallSeconds": 5.433,
+    "steps": [
+      {
+        "label": "baseline:server-start",
+        "seconds": 0.307,
+        "output": "Vite ready",
+        "exitCode": 0
+      },
+      {
+        "label": "baseline:screenshot",
+        "seconds": 2.289,
+        "output": "Screenshot saved: /Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio-baseline/screenshots/benchmark-baseline.png (1920x1080) fullPage\n",
+        "exitCode": 0
+      },
+      {
+        "label": "baseline:compare",
+        "seconds": 1.007,
+        "output": "{\n  \"overall_match\": 95.6,\n  \"design_size\": [\n    1920,\n    1080\n  ],\n  \"screenshot_size\": [\n    1920,\n    1080\n  ],\n  \"threshold\": 30,\n  \"heatmap\": \"diffs/benchmark-baseline/v1_diff_heatmap.png\",\n  \"overlay\": \"diffs/benchmark-baseline/v1_diff_overlay.png\",\n  \"iteration\": 1,\n  \"bg_match\": 99.4,\n  \"regions\": {\n    \"top-left\": 99.3,\n    \"top-center\": 99.5,\n    \"top-right\": 96.8,\n    \"mid-left\": 85.3,\n    \"mid-center\": 88.0,\n    \"mid-right\": 94.9,\n    \"bot-left\": 99.4,\n    \"bot-center\": 99.4,\n    \"bot-right\": 97.9\n  },\n  \"report\": \"diffs/benchmark-baseline/compare.json\"\n}\n",
+        "exitCode": 0
+      },
+      {
+        "label": "baseline:verify",
+        "seconds": 1.83,
+        "output": "\nMimikyu Structural Verify — 10 text nodes, 5 matched, 12 mismatches, 5 unmatched\n\n  ❌ ㅇㅅㅇ (\"ㅇㅅㅇ\")\n      x: expected 184.0 / actual 180.0\n      y: expected 293.0 / actual 270.0\n      fontSize: expected 274 / actual 275.0\n      lineHeight: expected 246.6 (figma 246.6) / actual 275.0\n      letterSpacing: expected -57.54 / actual -48.00\n  ⚠️  아이디어와 열정을 — DOM에서 텍스트를 찾지 못함 (미구현 변형/라이브러리 프레임일 수 있음): \"아이디어와 열정을\"\n  ⚠️  남김없이 쏟아 — DOM에서 텍스트를 찾지 못함 (미구현 변형/라이브러리 프레임일 수 있음): \"남김없이 쏟아\"\n  ❌ 결과를 만들어내는 개발자 유성윤 입니다. (\"결과를 만들어내는 개발자 유성윤 입니다.\")\n      y: expected 673.0 / actual 656.2\n      letterSpacing: expected -2.80 / actual -2.00\n  ⚠️  Name (English) — DOM에서 텍스트를 찾지 못함 (미구현 변형/라이브러리 프레임일 수 있음): \"LYU SUNGYUN\"\n  ❌ Name (English) (\"2008.03.30\")\n      y: expected 589.0 / actual 595.8\n  ❌ Portfolio 2024-2026 (\"Portfolio 2024-2026\")\n      y: expected 646.0 / actual 641.6\n  ⚠️  Name (English) — DOM에서 텍스트를 찾지 못함 (미구현 변형/라이브러리 프레임일 수 있음): \"010 5913 4010\"\n  ⚠️  Name (English) — DOM에서 텍스트를 찾지 못함 (미구현 변형/라이브러리 프레임일 수 있음): \"me@3xhaust.dev\"\n  ❌ Portfolio (\"Portfolio\")\n      x: expected 1535.2 / actual 1516.3\n      y: expected 116.2 / actual 90.0\n      color: expected #0d0d0d / actual #000000\n\n  nodes: 5/10 passed · checks: 21/33 passed · overlaps: 0\n",
+        "exitCode": 1
+      }
+    ],
+    "iterations": 1,
+    "overallMatch": 95.6,
+    "backgroundMatch": 99.4,
+    "minRegion": 85.3,
+    "structuralMismatches": 12,
+    "unmatchedTextNodes": 5,
+    "criticalOverlaps": 0,
+    "evidenceArtifactCount": 5,
+    "artifacts": [
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio-baseline/screenshots/benchmark-baseline.png",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio-baseline/diffs/benchmark-baseline/compare.json",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio-baseline/diffs/benchmark-baseline/v1_diff_heatmap.png",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio-baseline/diffs/benchmark-baseline/v1_diff_overlay.png",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio-baseline/diffs/benchmark-baseline/history.json"
+    ]
+  },
+  "improved": {
+    "protocol": "isolated mapped build -> screenshot -> compare.py -> DOM evidence -> packet -> critique validation -> verify.ts",
+    "wallSeconds": 7.907,
+    "steps": [
+      {
+        "label": "improved:server-start",
+        "seconds": 0.327,
+        "output": "Vite ready",
+        "exitCode": 0
+      },
+      {
+        "label": "improved:packet-loop",
+        "seconds": 7.58,
+        "output": "Capturing screenshot (1920x1080) -> screenshots/v21.png\nScreenshot saved: /Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/screenshots/v21.png (1920x1080) fullPage\nComparing pixels...\n\n=== DOM Evidence ===\n\n{\n  \"output\": \"/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/dom.json\",\n  \"elements\": 16,\n  \"errors\": 0,\n  \"render\": {\n    \"requestedViewport\": {\n      \"width\": 1920,\n      \"height\": 1080\n    },\n    \"documentClientWidth\": 1920,\n    \"scrollWidth\": 1920,\n    \"scrollHeight\": 1080,\n    \"overflowX\": false,\n    \"url\": \"http://localhost:3342/\"\n  }\n}\n\n=== Critic Packet ===\n\n{\n  \"output\": \"/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/packet.json\",\n  \"mapped\": 16,\n  \"observed\": 16,\n  \"overallMatch\": 98.6\n}\n\n=== Critique Validation ===\n\n{\n  \"schemaVersion\": 1,\n  \"valid\": true,\n  \"packet\": \"/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/packet.json\",\n  \"critique\": \"/Users/lyu/01_Project/01_Projects/Mimikyu/scripts/fixtures/cover-valid-critique.json\",\n  \"issueCount\": 1,\n  \"errors\": []\n}\n\n=== Structural Verify ===\n\n\nMimikyu Structural Verify — 10 text nodes, 10 matched, 0 mismatches, 0 unmatched\n\n\n  nodes: 10/10 passed · checks: 70/70 passed · overlaps: 0\n\n╔════════════════════════════════════════════╗\n║  Mimikyu v21 — Overall: 98.6%              ║\n╠════════════════════════════════════════════╣\n║  Region          Score    Status           ║\n║  top-left        99.9%    ✅                ║\n║  top-center      99.9%    ✅                ║\n║  top-right       99.0%    ✅                ║\n║  mid-left        96.7%    ✅                ║\n║  mid-center      95.3%    ✅                ║\n║  mid-right       97.6%    ✅                ║\n║  bot-left        99.7%    ✅                ║\n║  bot-center      99.7%    ✅                ║\n║  bot-right       99.1%    ✅                ║\n╚════════════════════════════════════════════╝\n\n  Screenshot: screenshots/v21.png\n  Heatmap:    diffs/v21_diff_heatmap.png\n  Overlay:    diffs/v21_diff_overlay.png\n\n",
+        "exitCode": 0
+      }
+    ],
+    "iterations": 1,
+    "overallMatch": 98.6,
+    "backgroundMatch": 100,
+    "critiqueSource": "scripts/fixtures/cover-valid-critique.json (deterministic fixture; critic remains read-only)",
+    "minRegion": 95.3,
+    "structuralMismatches": 0,
+    "unmatchedTextNodes": 0,
+    "criticalOverlaps": 0,
+    "evidenceArtifactCount": 7,
+    "artifacts": [
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/screenshots/v21.png",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/compare.json",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/dom.json",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/packet.json",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/critique-report.json",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/v21_diff_heatmap.png",
+      "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/v21_diff_overlay.png"
+    ]
+  },
+  "tokenMeasurement": {
+    "exactPerRunBilling": "unavailable",
+    "metric": "No exact model-token counter is exposed by this local replay; context-token readings are not substituted for billing.",
+    "value": null
+  }
+}

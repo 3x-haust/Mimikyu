@@ -1,0 +1,28 @@
+{
+  "overall_match": 95.6,
+  "design_size": [
+    1920,
+    1080
+  ],
+  "screenshot_size": [
+    1920,
+    1080
+  ],
+  "threshold": 30,
+  "heatmap": "diffs/benchmark-baseline/v1_diff_heatmap.png",
+  "overlay": "diffs/benchmark-baseline/v1_diff_overlay.png",
+  "iteration": 1,
+  "bg_match": 99.4,
+  "regions": {
+    "top-left": 99.3,
+    "top-center": 99.5,
+    "top-right": 96.8,
+    "mid-left": 85.3,
+    "mid-center": 88.0,
+    "mid-right": 94.9,
+    "bot-left": 99.4,
+    "bot-center": 99.4,
+    "bot-right": 97.9
+  },
+  "report": "diffs/benchmark-baseline/compare.json"
+}

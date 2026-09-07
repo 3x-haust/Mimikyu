@@ -30,6 +30,16 @@ interface ParsedArgs {
   sideBySide: boolean;
   verifyData: string | undefined;
   nodeId: string | undefined;
+  jsonOutput: string | undefined;
+  visualMap: string | undefined;
+  domOutput: string | undefined;
+  packetOutput: string | undefined;
+  figmaData: string | undefined;
+  critique: string | undefined;
+  critiqueOutput: string | undefined;
+  guardBefore: string | undefined;
+  guardOutput: string | undefined;
+  urlPath: string | undefined;
 }
 
 function parseArgs(): ParsedArgs {
@@ -57,6 +67,16 @@ function parseArgs(): ParsedArgs {
     sideBySide: args.includes("--side-by-side"),
     verifyData: getFlag("--verify"),
     nodeId: getFlag("--node-id"),
+    jsonOutput: getFlag("--json-output"),
+    visualMap: getFlag("--visual-map"),
+    domOutput: getFlag("--dom-output"),
+    packetOutput: getFlag("--packet"),
+    figmaData: getFlag("--figma-data"),
+    critique: getFlag("--critique"),
+    critiqueOutput: getFlag("--critique-output"),
+    guardBefore: getFlag("--guard-before"),
+    guardOutput: getFlag("--guard-output"),
+    urlPath: getFlag("--url-path"),
   };
 }
 
@@ -169,8 +189,12 @@ function showHistory(): void {
 }
 
 async function main() {
-  const { designPath, width, height, threshold, skipServer, port, history, bgOnly, sideBySide, verifyData, nodeId } =
-    parseArgs();
+  const {
+    designPath, width, height, threshold, skipServer, port, history, bgOnly,
+    sideBySide, verifyData, nodeId, jsonOutput, visualMap, domOutput,
+    packetOutput, figmaData, critique, critiqueOutput, guardBefore, guardOutput,
+    urlPath,
+  } = parseArgs();
 
   if (history) {
     showHistory();
@@ -197,6 +221,16 @@ Options:
   --side-by-side    나란히 비교 출력 (compare.py pass-through)
   --verify FILE     figma-data.json 기준 구조 검증 (verify.ts)
   --node-id ID      검증할 Figma 노드 ID (기본: 첫 번째 노드)
+  --json-output FILE  비교 JSON 저장 (기본: diffs/vN_compare.json)
+  --visual-map FILE   mapped DOM evidence 수집
+  --dom-output FILE   DOM evidence 출력 경로
+  --figma-data FILE   critic packet용 Figma 데이터
+  --packet FILE       critic packet 출력 경로
+  --critique FILE     read-only critique JSON 검증
+  --critique-output FILE  critique 검증 리포트 경로
+  --guard-before FILE before/after regression guard 기준 리포트
+  --guard-output FILE guard 리포트 경로
+  --url-path PATH   캡처할 URL 경로/쿼리 (default: /)
 
 Example:
   pnpm mimikyu designs/dashboard.png
@@ -234,6 +268,8 @@ Example:
   mkdirSync("diffs", { recursive: true });
 
   const screenshotPath = `screenshots/v${iteration}.png`;
+  const compareOutput = jsonOutput ?? `diffs/v${iteration}_compare.json`;
+  const domMetricsOutput = domOutput ?? `diffs/v${iteration}_dom.json`;
 
   let devServer: ChildProcess | null = null;
 
@@ -252,7 +288,7 @@ Example:
     // 2. Screenshot 캡처
     console.log(`Capturing screenshot (${viewportWidth}x${viewportHeight}) -> ${screenshotPath}`);
     execSync(
-      `PORT=${port} npx tsx ${resolve(scriptDir, "screenshot.ts")} ${screenshotPath} ${viewportWidth} ${viewportHeight}`,
+      `PORT=${port} npx tsx ${resolve(scriptDir, "screenshot.ts")} ${screenshotPath} ${viewportWidth} ${viewportHeight} "${urlPath ?? "/"}"`,
       { stdio: "inherit" }
     );
 
@@ -273,6 +309,7 @@ Example:
       `--regions`,
       `--threshold ${threshold}`,
       `--iteration ${iteration}`,
+      `--json-output "${resolve(compareOutput)}"`,
       passThroughFlags,
     ]
       .filter(Boolean)
@@ -281,6 +318,63 @@ Example:
     const result = execSync(compareCmd, { encoding: "utf-8" });
 
     const data = JSON.parse(result);
+
+    // Stable mapped DOM evidence and a provider-neutral critic packet.
+    if (visualMap) {
+      console.log("\n=== DOM Evidence ===\n");
+      const domCmd = [
+        `npx tsx ${resolve(scriptDir, "collect-dom.ts")}`,
+        `--map "${resolve(visualMap)}"`,
+        `--output "${resolve(domMetricsOutput)}"`,
+        `--port ${port}`,
+        `--viewport-width ${viewportWidth}`,
+        `--viewport-height ${viewportHeight}`,
+        `--url-path "${urlPath ?? "/"}"`,
+      ].join(" ");
+      execSync(domCmd, { stdio: "inherit" });
+    }
+
+    if (packetOutput) {
+      if (!visualMap || !figmaData) {
+        throw new Error("--packet requires --visual-map and --figma-data");
+      }
+      console.log("\n=== Critic Packet ===\n");
+      const packetCmd = [
+        `npx tsx ${resolve(scriptDir, "critic-packet.ts")}`,
+        `--figma-data "${resolve(figmaData)}"`,
+        `--visual-map "${resolve(visualMap)}"`,
+        `--dom-metrics "${resolve(domMetricsOutput)}"`,
+        `--compare "${resolve(compareOutput)}"`,
+        `--design-image "${resolve(designPath)}"`,
+        `--screenshot "${resolve(screenshotPath)}"`,
+        `--output "${resolve(packetOutput)}"`,
+        existsSync("diffs/history.json") ? `--history "${resolve("diffs/history.json")}"` : "",
+      ].filter(Boolean).join(" ");
+      execSync(packetCmd, { stdio: "inherit" });
+    }
+
+    if (critique) {
+      if (!packetOutput) throw new Error("--critique requires --packet");
+      console.log("\n=== Critique Validation ===\n");
+      const critiqueCmd = [
+        `npx tsx ${resolve(scriptDir, "validate-critique.ts")}`,
+        `--packet "${resolve(packetOutput)}"`,
+        `--critique "${resolve(critique)}"`,
+        critiqueOutput ? `--output "${resolve(critiqueOutput)}"` : "",
+      ].filter(Boolean).join(" ");
+      execSync(critiqueCmd, { stdio: "inherit" });
+    }
+
+    if (guardBefore) {
+      console.log("\n=== Regression Guard ===\n");
+      const guardCmd = [
+        `npx tsx ${resolve(scriptDir, "visual-guard.ts")}`,
+        `--before "${resolve(guardBefore)}"`,
+        `--after "${resolve(compareOutput)}"`,
+        guardOutput ? `--output "${resolve(guardOutput)}"` : "",
+      ].filter(Boolean).join(" ");
+      execSync(guardCmd, { stdio: "inherit" });
+    }
 
     // 5. 구조적 검증 (선택) — figma-data.json과 현재 DOM을 노드 단위로 대조
     if (verifyData) {

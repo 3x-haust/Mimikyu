@@ -24,7 +24,7 @@ import math
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
 except ImportError:
     print("Pillow가 필요합니다: pip3 install Pillow", file=sys.stderr)
     sys.exit(1)
@@ -135,28 +135,20 @@ def analyze_custom_regions(
     return results
 
 
-def _is_text_pixel(img_gray: Image.Image, x: int, y: int, radius: int = 2) -> bool:
-    """주변 픽셀의 분산이 높으면 텍스트/엣지 픽셀로 판단."""
-    w, h = img_gray.size
-    x1 = max(0, x - radius)
-    y1 = max(0, y - radius)
-    x2 = min(w, x + radius + 1)
-    y2 = min(h, y + radius + 1)
-    patch = img_gray.crop((x1, y1, x2, y2))
-    stat = ImageStat.Stat(patch)
-    # stddev > 20 이면 텍스트/안티앨리어싱 엣지로 간주
-    return stat.stddev[0] > 20
-
-
 def build_text_mask(img: Image.Image, radius: int = 2) -> list[bool]:
-    """각 픽셀이 텍스트 영역인지 여부를 bool 리스트로 반환."""
+    """각 픽셀이 텍스트/고주파 엣지인지 여부를 반환.
+
+    The old implementation cropped a 5x5 patch for every pixel. Local
+    extrema provide the same edge heuristic through Pillow's optimized
+    filters without quadratic Python-level work.
+    """
     gray = img.convert("L")
-    w, h = gray.size
-    mask = []
-    for y in range(h):
-        for x in range(w):
-            mask.append(_is_text_pixel(gray, x, y, radius))
-    return mask
+    size = radius * 2 + 1
+    local_range = ImageChops.subtract(
+        gray.filter(ImageFilter.MaxFilter(size)),
+        gray.filter(ImageFilter.MinFilter(size)),
+    )
+    return [value > 20 for value in local_range.getdata()]
 
 
 def calc_bg_match_rate(
@@ -266,6 +258,11 @@ def main():
         metavar="N",
         help="반복 번호 (출력 파일명 접두사 및 history.json 기록)",
     )
+    parser.add_argument(
+        "--json-output",
+        metavar="FILE",
+        help="machine-readable comparison report path",
+    )
     args = parser.parse_args()
 
     design = Image.open(args.design)
@@ -336,6 +333,15 @@ def main():
     # Feature 5: append to history.json
     if args.iteration is not None:
         append_history(output_dir, args.iteration, result)
+
+    if args.json_output:
+        json_path = Path(args.json_output)
+        json_path.parent.mkdir(parents=True, exist_ok=True)
+        result["report"] = str(json_path)
+        json_path.write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
 

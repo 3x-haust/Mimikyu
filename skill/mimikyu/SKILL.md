@@ -78,6 +78,41 @@ python3 ../../scripts/compare.py designs/desktop.png screenshots/v1.png --region
 npx tsx ../../scripts/verify.ts designs/figma-data.json --port <PORT> --node-id <NODE_ID>
 ```
 
+### Optional Builder / read-only Visual Critic handoff
+
+Projects may opt in with `data-visual-id` markers and a
+`designs/visual-map.json`. The runner can persist compare JSON, collect mapped
+DOM metrics, build an inspectable critic packet, validate a bounded critique,
+and guard a before/after handoff:
+
+```bash
+npx tsx ../../scripts/mimikyu.ts designs/desktop.png \
+  --visual-map designs/visual-map.json \
+  --figma-data designs/figma-data.json \
+  --dom-output diffs/v1_dom.json \
+  --packet diffs/v1_critic-packet.json \
+  --critique visual-critique.json \
+  --critique-output diffs/v1_critique-report.json
+npx tsx ../../scripts/visual-guard.ts \
+  --before diffs/v0_compare.json --after diffs/v1_compare.json
+```
+
+The critic is read-only and provider-neutral. Deterministic `compare.py` and
+`verify.ts` decide acceptance. Each issue must reference a mapped Figma node
+and selector, include numeric expected/actual/delta values, confidence ≥ 0.7,
+priority/severity/type, root cause, one to three bounded recommendations, and
+`doNotChange`; at most five issues are accepted. When children share an
+offset, report the nearest common parent and protect matching child geometry.
+Validation never edits source. `scripts/fixtures/` contains valid,
+malformed, shared-parent, and regression-guard examples.
+
+For a controlled protocol replay, run `npx tsx scripts/benchmark-replay.ts`.
+The benchmark must use separate app directories for the old and improved rows;
+this repository uses `example/portfolio-baseline` for the old
+screenshot/compare/verify path and `example/portfolio` for the mapped packet
+path. The report records local wall time and fidelity only; exact model-token
+billing is not inferred when the host does not expose it.
+
 Two independent signals:
 - `compare.py` (PIL): overall + per-region pixel match + heatmap. **Hard-fails
   on any size mismatch** instead of resizing — a same-size capture must not

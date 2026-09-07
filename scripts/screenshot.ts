@@ -27,6 +27,7 @@ const width = parseInt(process.argv[3] || "1440", 10);
 const height = parseInt(process.argv[4] || "900", 10);
 const port = parseInt(process.env.PORT || "3333", 10);
 const scaleFactor = parseInt(process.env.SCALE || "1", 10);
+const urlPath = process.argv[5] || "/";
 
 async function capture() {
   const browser = await launch();
@@ -37,7 +38,7 @@ async function capture() {
 
   // (중요) motion(reveal) 요소를 최종 상태로 렌더 — prefers-reduced-motion: reduce emulation.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(`http://localhost:${port}`, {
+  await page.goto(`http://localhost:${port}${urlPath.startsWith("/") ? urlPath : `/${urlPath}`}`, {
     waitUntil: "networkidle",
   });
 

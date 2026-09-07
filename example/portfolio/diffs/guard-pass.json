@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "before": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/benchmark-improved/compare.json",
+  "after": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/diffs/guard-after-compare.json",
+  "overall": {
+    "before": 98.6,
+    "after": 98.6,
+    "delta": 0
+  },
+  "regions": {
+    "before": {
+      "top-left": 99.9,
+      "top-center": 99.9,
+      "top-right": 99,
+      "mid-left": 96.7,
+      "mid-center": 95.3,
+      "mid-right": 97.6,
+      "bot-left": 99.7,
+      "bot-center": 99.7,
+      "bot-right": 99.1
+    },
+    "after": {
+      "top-left": 99.9,
+      "top-center": 99.9,
+      "top-right": 99,
+      "mid-left": 96.7,
+      "mid-center": 95.3,
+      "mid-right": 97.6,
+      "bot-left": 99.7,
+      "bot-center": 99.7,
+      "bot-right": 99.1
+    },
+    "delta": {
+      "top-left": 0,
+      "top-center": 0,
+      "top-right": 0,
+      "mid-left": 0,
+      "mid-center": 0,
+      "mid-right": 0,
+      "bot-left": 0,
+      "bot-center": 0,
+      "bot-right": 0
+    }
+  },
+  "regressions": [],
+  "recovery": {
+    "required": false,
+    "scope": "builder-patch-only",
+    "discardUnrelatedWorktreeChanges": false
+  }
+}

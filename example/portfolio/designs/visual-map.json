@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "elements": [
+    { "visualId": "cover", "figmaNodeId": "1344:25", "selector": "[data-visual-id=cover]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-title", "figmaNodeId": "1344:26", "selector": "[data-visual-id=cover-title]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-statement", "figmaNodeId": "1344:27", "selector": "[data-visual-id=cover-statement]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-statement-line", "figmaNodeId": "1344:28", "selector": "[data-visual-id=cover-statement-line]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-statement-highlight", "figmaNodeId": "1344:30", "selector": "[data-visual-id=cover-statement-highlight]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-statement-result", "figmaNodeId": "1344:32", "selector": "[data-visual-id=cover-statement-result]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-contact", "figmaNodeId": "1344:33", "selector": "[data-visual-id=cover-contact]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-contact-name", "figmaNodeId": "1344:34", "selector": "[data-visual-id=cover-contact-name]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-contact-period", "figmaNodeId": "1344:37", "selector": "[data-visual-id=cover-contact-period]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-contact-links", "figmaNodeId": "1344:38", "selector": "[data-visual-id=cover-contact-links]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-line-contact", "figmaNodeId": "1344:41", "selector": "[data-visual-id=cover-line-contact]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-line-top", "figmaNodeId": "1344:42", "selector": "[data-visual-id=cover-line-top]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-line-bottom", "figmaNodeId": "1344:43", "selector": "[data-visual-id=cover-line-bottom]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-line-left", "figmaNodeId": "1344:44", "selector": "[data-visual-id=cover-line-left]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-line-right", "figmaNodeId": "1344:45", "selector": "[data-visual-id=cover-line-right]", "region": "cover", "source": { "file": "src/App.tsx" } },
+    { "visualId": "cover-portfolio-mark", "figmaNodeId": "1344:46", "selector": "[data-visual-id=cover-portfolio-mark]", "region": "cover", "source": { "file": "src/App.tsx" } }
+  ]
+}

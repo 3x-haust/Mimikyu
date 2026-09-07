@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-07T07:40:21.858Z",
+  "mapPath": "/Users/lyu/01_Project/01_Projects/Mimikyu/example/portfolio/designs/thankyou-visual-map.json",
+  "render": {
+    "requestedViewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "documentClientWidth": 1920,
+    "scrollWidth": 1920,
+    "scrollHeight": 1080,
+    "overflowX": false,
+    "url": "http://localhost:3340/?screen=thankyou"
+  },
+  "elements": [
+    {
+      "visualId": "thankyou",
+      "figmaNodeId": "1609:1264",
+      "selector": "[data-visual-id=thankyou]",
+      "region": "thankyou",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "main",
+      "text": "Thank youㅇㅅㅇLYU SUNGYUN2008.03.30Portfolio 2024-2026010 5913 4010me@3xhaust.dev",
+      "visible": true,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "letterSpacing": "normal",
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgb(245, 245, 245)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "relative"
+      }
+    },
+    {
+      "visualId": "thankyou-title",
+      "figmaNodeId": "1609:1276",
+      "selector": "[data-visual-id=thankyou-title]",
+      "region": "content",
+      "source": {
+        "file": "src/App.tsx"
+      },
+      "matched": true,
+      "matchCount": 1,
+      "tagName": "div",
+      "text": "Thank you",
+      "visible": true,
+      "rect": {
+        "x": 187,
+        "y": 252,
+        "width": 611,
+        "height": 212
+      },
+      "style": {
+        "fontFamily": "Pretendard, Arial, sans-serif",
+        "fontSize": "124.509px",
+        "fontWeight": "700",
+        "lineHeight": "211.101px",
+        "letterSpacing": "-6.22543px",
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(0, 0, 0)",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "display": "block",
+        "position": "absolute"
+      }
+    }
+  ],
+  "errors": []
+}

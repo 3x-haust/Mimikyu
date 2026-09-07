@@ -289,3 +289,30 @@ figma-data.json과 DOM을 노드 단위로 대조해 expected/actual 수치로 �
 9. **이미지는 로고, 3D 오브젝트, 사진 등 코드로 재현 불가한 에셋에만 사용**
 10. **텍스트, 버튼, 레이아웃, 섹션 등은 반드시 React + Tailwind 코드로 구현**
 11. 폰트 렌더링 차이 (anti-aliasing)는 코드로 해결 불가 — bg-only 99%+ 목표
+
+## Read-only Visual Critic protocol
+
+The visual critic is an advisor, not a pass/fail authority and never an
+editor. Builder changes stay inside the builder's patch boundary. When a
+project opts in with `designs/visual-map.json`, `collect-dom.ts` records a
+stable Figma node → selector → document-relative rect/computed-style mapping;
+`critic-packet.ts` joins that evidence with the target tree, screenshot, diff,
+artifacts, and recent history. `validate-critique.ts` accepts only bounded
+JSON issues: at most five, mapped node/selector references, numeric
+expected/actual/delta values, confidence ≥ 0.7, explicit `doNotChange`, and a
+parent-scoped root cause when multiple children share a mismatch. It must not
+write app source.
+
+Use `visual-guard.ts` after a builder handoff. A lower overall score or any
+lower region score is a failure, and recovery is explicitly scoped to the
+builder patch; never discard unrelated pre-existing worktree changes. The
+deterministic pixel comparator and structural verifier remain the final gates.
+Rasterization-only font differences are reported as such and must not be
+“fixed” by speculative child offsets.
+
+For protocol comparisons, use `npx tsx scripts/benchmark-replay.ts`. The
+benchmark is valid only when the baseline and improved rows point to separate
+app directories: `example/portfolio-baseline` is the old
+screenshot/compare/verify path, while `example/portfolio` is the mapped
+packet/critic path. Treat wall-clock and fidelity values as local replay
+measurements, not historical model-token telemetry.
