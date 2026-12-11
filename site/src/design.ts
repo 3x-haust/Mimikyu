@@ -1,5 +1,13 @@
 import { cssVars, fonts } from "@axolotl/kit";
 
+export const HEAD = `"Mimikyu Head", ${fonts.display}`;
+export const WRONG = `"AppleMyungjo", "Batang", "Noto Serif KR", "Noto Serif CJK KR", Georgia, serif`;
+
+const fontUrl = (w: number) => `/projects/mimikyu/fonts/mimikyu-head-${w}.woff2`;
+export const headFontFace = [400, 500, 600]
+  .map((w) => `@font-face { font-family: "Mimikyu Head"; font-style: normal; font-weight: ${w}; font-display: swap; src: url("${fontUrl(w)}") format("woff2"); }`)
+  .join("\n");
+
 export const mkLight = {
   "page": "#ffffff",
   "panel": "#f7f7f8",
@@ -43,7 +51,7 @@ export const mkDark: Partial<typeof mkLight> = {
 export const mk = { light: mkLight, dark: { ...mkLight, ...mkDark } };
 
 export const mkCss = `
-${cssVars({ ...mkLight, mono: fonts.mono, sans: fonts.text, display: fonts.display })}
+${cssVars({ ...mkLight, mono: fonts.mono, sans: fonts.text, display: HEAD, wrong: WRONG })}
 &[data-scheme="dark"] {
 ${cssVars(mkDark)}
 }

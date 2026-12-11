@@ -14,8 +14,8 @@
   },
   "card": {
     "line": [
-      "AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요.",
-      "Stop your AI from redesigning your Figma."
+      "“이거랑 똑같이 만들어.” 그래도 AI는 폰트를 바꿉니다.",
+      "“Make it exactly like this.” Your AI still changes the font."
     ],
     "rest": [
       "Figma 시안을 그대로 웹 코드로 옮겨요. 화면을 찍어 몇 px 다른지 재고, 맞을 때까지 고쳐요.",
@@ -40,20 +40,20 @@
     {
       "path": "",
       "title": [
-        "Mimikyu: AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요",
-        "Mimikyu: stop your AI from redesigning your Figma"
+        "Mimikyu: “이거랑 똑같이 만들어.” 그래도 AI는 폰트를 바꿉니다",
+        "Mimikyu: “Make it exactly like this.” Your AI still changes the font"
       ],
       "description": [
-        "Mimikyu는 Figma 시안을 그대로 웹 코드로 옮기는 에이전트 스킬이에요. 다 만들면 화면을 찍어서 시안이랑 몇 px 다른지 재고, 99% 넘게 맞고 틀린 값이 없을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
-        "Mimikyu is an agent skill that builds your Figma design as drawn. It screenshots the page, measures it against the design and keeps fixing until more than 99% matches and nothing is off. Works in Claude Code, Codex and pi."
+        "Mimikyu는 AI가 Figma 시안을 새로 디자인하지 않고 그대로 옮기게 하는 에이전트 스킬이에요. 다 만들면 화면을 찍어서 시안이랑 몇 px 다른지 재고, 99% 넘게 맞고 다른 값이 없을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
+        "Mimikyu is an agent skill that makes your AI build the Figma design as drawn instead of redesigning it. It screenshots the page, measures it against the design and keeps fixing until more than 99% matches and nothing is off. Works in Claude Code, Codex and pi."
       ],
       "image": [
         "og/home.png",
         "og/home-en.png"
       ],
       "imageAlt": [
-        "Mimikyu: AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요.",
-        "Mimikyu: Stop your AI from redesigning your Figma."
+        "Mimikyu: “이거랑 똑같이 만들어.” 그래도 AI는 폰트를 바꿉니다.",
+        "Mimikyu: “Make it exactly like this.” Your AI still changes the font."
       ],
       "schema": {
         "@type": "SoftwareApplication",

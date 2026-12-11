@@ -3,7 +3,7 @@ import styled, { createGlobalStyle, useTheme } from "styled-components";
 
 import { fonts, Link, SiteFooter, usePrefs } from "@axolotl/kit";
 
-import { mk, mkCss } from "./design";
+import { headFontFace, mk, mkCss } from "./design";
 import { GITHUB, Wordmark, useL, useLang } from "./marks";
 
 export function MimikyuLayout({ children }: { children: ReactNode }) {
@@ -65,6 +65,7 @@ export function MimikyuLayout({ children }: { children: ReactNode }) {
 }
 
 const PageStyle = createGlobalStyle<{ $scheme: "light" | "dark"; $lang: "ko" | "en" }>`
+  ${headFontFace}
   html, body { overflow-x: clip; }
   html body {
     background: ${(p) => mk[p.$scheme].page};
@@ -82,7 +83,7 @@ const Root = styled.div`
   color: var(--ink);
   font: 16px/1.6 var(--sans);
 
-  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; text-wrap: balance; }
+  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; text-wrap: balance; }
   p { margin: 0; text-wrap: pretty; }
   a { color: inherit; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--ink-3); outline-offset: 3px; }
@@ -98,7 +99,7 @@ const Root = styled.div`
   .brand { display: inline-flex; color: var(--ink); text-decoration: none; }
   .wordmark { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); }
   .wm-symbol { width: 20px; height: 20px; flex: none; }
-  .wm-text { font: 600 16px/1 var(--display); letter-spacing: -0.01em; }
+  .wm-text { font: 600 16px/1 var(--display); letter-spacing: 0; }
   .nav { display: flex; align-items: center; gap: 4px; }
   .nav-x { padding: 6px 10px; border: 0; background: none; color: var(--ink-2); font: 500 13.5px/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: color 0.15s; }
   .nav-x:hover { color: var(--ink); }
