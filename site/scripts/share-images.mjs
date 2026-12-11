@@ -15,20 +15,28 @@ const symbol = (ink, miss, size) =>
 
 const jobs = [
   ["public/icon-32.png", 32, 32, `<body style="display:grid;place-items:center">${symbol("#121316", "#e62e5c", 30)}</body>`],
-  ["public/icon-180.png", 180, 180, `<body style="background:#f5f4ef;display:grid;place-items:center">${symbol("#121316", "#e62e5c", 132)}</body>`],
+  ["public/icon-180.png", 180, 180, `<body style="background:#f4f5f6;display:grid;place-items:center">${symbol("#121316", "#e62e5c", 132)}</body>`],
   [
     "public/og/home.png",
     1200,
     630,
-    `<body style="background:#fff;color:#0b0b0c;font-family:${mono};position:relative;overflow:hidden">
-      <div style="position:absolute;left:84px;right:72px;top:40px;height:8px;background:repeating-linear-gradient(90deg, rgb(0 0 0 / .2) 0 1px, transparent 1px 100px) 0 0/100% 8px no-repeat, repeating-linear-gradient(90deg, rgb(0 0 0 / .08) 0 1px, transparent 1px 10px) 0 0/100% 4px no-repeat"></div>
-      <div style="position:absolute;left:84px;right:72px;top:76px;bottom:64px;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;letter-spacing:.02em">${symbol("#0b0b0c", "#e8336a", 36)}MIMIKYU<span style="margin-left:auto;font-weight:500;font-size:18px;color:#9c9ca1;letter-spacing:0">Claude Code · Codex · pi</span></div>
-        <p style="font-size:70px;font-weight:700;letter-spacing:-0.045em;word-spacing:-0.28em;line-height:1.16">AI가 시안을 <span style="color:#e8336a;position:relative;display:inline-block">멋대로<span style="position:absolute;left:4px;right:4px;bottom:-2px;height:10px;border:3px solid #e8336a;border-top:0"></span></span> 바꾸는 거,<br>이제 안 봐도 돼요.</p>
-        <div style="display:flex;gap:28px;font-size:20px;color:#5c5c61;border-top:1px solid rgb(0 0 0 / .24);padding-top:18px">
-          <span>CTA x: expected 436.5 / <span style="color:#e8336a">actual 373.0</span></span>
-          <span style="margin-left:auto">overall_match <b style="color:#11904d">99.5%</b></span>
-        </div>
+    `<body style="background:#08090a;color:#f4f5f6;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:72px 80px 64px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:14px;font-size:26px;font-weight:600;letter-spacing:-0.01em">${symbol("#f4f5f6", "#ff6b98", 34)}Mimikyu</div>
+        <p style="font-size:72px;font-weight:600;letter-spacing:-0.035em;line-height:1.12">AI가 시안을 멋대로 바꾸는 거,<br>이제 안 봐도 돼요.</p>
+        <div style="display:flex;justify-content:space-between;padding-top:22px;border-top:1px solid rgb(255 255 255 / .1);font-size:20px;color:#8b8f97"><span>Figma 시안을 그대로 웹 코드로 옮겨요</span><span style="font-family:${mono};font-size:18px">axolotl.zip/mimikyu</span></div>
+      </div>
+    </body>`,
+  ],
+  [
+    "public/og/home-en.png",
+    1200,
+    630,
+    `<body style="background:#08090a;color:#f4f5f6;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:72px 80px 64px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:14px;font-size:26px;font-weight:600;letter-spacing:-0.01em">${symbol("#f4f5f6", "#ff6b98", 34)}Mimikyu</div>
+        <p style="font-size:78px;font-weight:600;letter-spacing:-0.035em;line-height:1.12">Stop your AI from<br>redesigning your Figma.</p>
+        <div style="display:flex;justify-content:space-between;padding-top:22px;border-top:1px solid rgb(255 255 255 / .1);font-size:20px;color:#8b8f97"><span>Builds your Figma design as drawn</span><span style="font-family:${mono};font-size:18px">axolotl.zip/mimikyu</span></div>
       </div>
     </body>`,
   ],
@@ -46,17 +54,19 @@ for (const [out, width, height, body] of jobs) {
 for (const scheme of ["light", "dark"]) {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 2, colorScheme: scheme });
   await ctx.addInitScript((s) => {
-    localStorage.setItem("axolotl-prefs", JSON.stringify({ state: { mode: s, lang: "en" }, version: 0 }));
+    localStorage.setItem("axolotl-prefs", JSON.stringify({ state: { mode: s, lang: "ko" }, version: 0 }));
     localStorage.setItem("axolotl-consent", JSON.stringify({ state: { choice: "denied" }, version: 0 }));
   }, scheme);
   const page = await ctx.newPage();
-  await page.goto(`${url}/mimikyu?p=0.42`, { waitUntil: "networkidle" });
+  await page.goto(`${url}/mimikyu`, { waitUntil: "networkidle" });
+  await page.addStyleTag({ content: "[data-shot] .body{grid-template-columns:528px 1fr!important}[data-shot] .canvas{gap:32px!important;padding:20px 24px 28px!important}[data-shot] .runs,[data-shot] .inspect h3 .mono{display:none!important}[data-shot] .inspect{max-width:260px}[data-shot] .misses li:nth-child(n+4):not(.narrow){display:none}[data-shot] .misses li.narrow{display:block}" });
   const frame = page.locator("[data-shot]");
   await frame.evaluate((el) => {
     el.style.width = "1080px";
     el.style.height = "700px";
-    el.style.aspectRatio = "auto";
-        el.style.boxShadow = "none";
+    el.style.setProperty("--bw", "228px");
+    el.style.borderRadius = "0";
+    el.style.boxShadow = "none";
   });
   await page.waitForTimeout(1200);
   const png = join(site, `card-${scheme}.png`);

@@ -2,55 +2,49 @@ import { cssVars, fonts } from "@axolotl/kit";
 
 export const mkLight = {
   "page": "#ffffff",
-  "sunk": "#f4f4f5",
-  "ink": "#0b0b0c",
-  "ink-2": "#5c5c61",
-  "ink-3": "#9c9ca1",
-  "line": "rgb(0 0 0 / 0.1)",
-  "line-2": "rgb(0 0 0 / 0.24)",
-  "miss": "#e8336a",
-  "miss-soft": "rgb(232 51 106 / 0.1)",
-  "ok": "#11904d",
-  "ok-soft": "rgb(17 144 77 / 0.1)",
-  "term": "#0b0b0c",
-  "term-ink": "#ededee",
-  "term-dim": "#86868b",
-  "art-1": "#0b0b0c",
-  "art-2": "#e6e6e8",
-  "art-3": "#c9c9cd",
-  "art-4": "#d7d7da",
-  "diff-bg": "#000000",
-  "diff-filter": "invert(1)",
-  "diff-blend": "screen",
+  "panel": "#f7f7f8",
+  "canvas": "#efeff1",
+  "raise": "#ffffff",
+  "ink": "#0c0d0f",
+  "ink-2": "#5f6168",
+  "ink-3": "#93959c",
+  "line": "rgb(12 13 15 / 0.08)",
+  "line-2": "rgb(12 13 15 / 0.14)",
+  "btn": "#0c0d0f",
+  "btn-ink": "#ffffff",
+  "btn-2": "rgb(12 13 15 / 0.05)",
+  "miss": "#e2336b",
+  "miss-soft": "rgb(226 51 107 / 0.09)",
+  "ok": "#1a8f55",
+  "board-shadow": "0 1px 2px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.06)",
+  "window-shadow": "0 30px 60px -30px rgb(20 20 30 / 0.18)",
 };
 
 export const mkDark: Partial<typeof mkLight> = {
-  "page": "#0a0a0b",
-  "sunk": "#141416",
-  "ink": "#ededee",
-  "ink-2": "#9b9ba1",
-  "ink-3": "#626267",
-  "line": "rgb(255 255 255 / 0.1)",
-  "line-2": "rgb(255 255 255 / 0.24)",
-  "miss": "#ff5c8c",
-  "miss-soft": "rgb(255 92 140 / 0.14)",
-  "ok": "#45d687",
-  "ok-soft": "rgb(69 214 135 / 0.14)",
-  "term": "#000000",
-  "art-1": "#ededee",
-  "art-2": "#222225",
-  "art-3": "#3b3b40",
-  "art-4": "#2e2e32",
-  "diff-filter": "none",
-  "diff-blend": "multiply",
+  "page": "#08090a",
+  "panel": "#0f1012",
+  "canvas": "#0b0c0d",
+  "raise": "#16171a",
+  "ink": "#f4f5f6",
+  "ink-2": "#8b8f97",
+  "ink-3": "#5d6068",
+  "line": "rgb(255 255 255 / 0.07)",
+  "line-2": "rgb(255 255 255 / 0.12)",
+  "btn": "#e9eaec",
+  "btn-ink": "#08090a",
+  "btn-2": "rgb(255 255 255 / 0.06)",
+  "miss": "#ff6b98",
+  "miss-soft": "rgb(255 107 152 / 0.12)",
+  "ok": "#4cc38a",
+  "board-shadow": "0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.8)",
+  "window-shadow": "0 40px 80px -40px rgb(0 0 0 / 0.9)",
 };
 
 export const mk = { light: mkLight, dark: { ...mkLight, ...mkDark } };
 
 export const mkCss = `
-${cssVars({ ...mkLight, mono: fonts.mono, sans: fonts.text })}
+${cssVars({ ...mkLight, mono: fonts.mono, sans: fonts.text, display: fonts.display })}
 &[data-scheme="dark"] {
 ${cssVars(mkDark)}
 }
 `;
-

@@ -5,7 +5,7 @@
   "order": 60,
   "color": {
     "light": "#ffffff",
-    "dark": "#0a0a0b"
+    "dark": "#08090a"
   },
   "icon": {
     "svg": "icon.svg",
@@ -15,11 +15,11 @@
   "card": {
     "line": [
       "AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요.",
-      "Stop your AI from redesigning the Figma."
+      "Stop your AI from redesigning your Figma."
     ],
     "rest": [
-      "Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요. 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요.",
-      "An agent skill that builds your Figma design as it is instead of redesigning it, then screenshots the page and keeps fixing until over 99% matches."
+      "Figma 시안을 그대로 웹 코드로 옮겨요. 화면을 찍어 몇 px 다른지 재고, 맞을 때까지 고쳐요.",
+      "It builds your Figma design as drawn, measures the page against it and keeps fixing until it matches."
     ],
     "status": [
       "에이전트 스킬 · 무료",
@@ -41,16 +41,19 @@
       "path": "",
       "title": [
         "Mimikyu: AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요",
-        "Mimikyu: stop your AI from redesigning the Figma"
+        "Mimikyu: stop your AI from redesigning your Figma"
       ],
       "description": [
-        "Mimikyu는 Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요. 만든 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
-        "Mimikyu is an agent skill that builds your Figma design as it is, instead of redesigning it. It screenshots the page, lays it over the design and keeps fixing until more than 99% matches. Works in Claude Code, Codex and pi."
+        "Mimikyu는 Figma 시안을 그대로 웹 코드로 옮기는 에이전트 스킬이에요. 다 만들면 화면을 찍어서 시안이랑 몇 px 다른지 재고, 99% 넘게 맞고 틀린 값이 없을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
+        "Mimikyu is an agent skill that builds your Figma design as drawn. It screenshots the page, measures it against the design and keeps fixing until more than 99% matches and nothing is off. Works in Claude Code, Codex and pi."
       ],
-      "image": "og/home.png",
+      "image": [
+        "og/home.png",
+        "og/home-en.png"
+      ],
       "imageAlt": [
         "Mimikyu: AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요.",
-        "Mimikyu: Stop your AI from redesigning the Figma."
+        "Mimikyu: Stop your AI from redesigning your Figma."
       ],
       "schema": {
         "@type": "SoftwareApplication",

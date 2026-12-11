@@ -25,19 +25,13 @@ export function MimikyuLayout({ children }: { children: ReactNode }) {
             <Wordmark />
           </Link>
           <nav className="nav" aria-label={L("사이트", "Site")}>
-            <Link className="nav-x" href="/mimikyu#loop">
-              {L("하는 일", "What it does")}
-            </Link>
-            <Link className="nav-x" href="/mimikyu#gates">
-              {L("끝나는 기준", "When it stops")}
-            </Link>
-            <a className="nav-x" href={GITHUB}>
+            <a className="nav-x hide-sm" href={GITHUB}>
               GitHub
             </a>
-            <button type="button" className="nav-x lang" lang={other} onClick={() => setLang(other)}>
-              {lang === "ko" ? "EN" : "한국어"}
+            <button type="button" className="nav-x" lang={other} onClick={() => setLang(other)}>
+              {lang === "ko" ? "English" : "한국어"}
             </button>
-            <Link className="btn btn-ink btn-sm" href="/mimikyu#install">
+            <Link className="btn btn-main btn-sm" href="/mimikyu#install">
               {L("설치", "Install")}
             </Link>
           </nav>
@@ -47,16 +41,15 @@ export function MimikyuLayout({ children }: { children: ReactNode }) {
       <div className="foot">
         <SiteFooter
           lang={lang}
-          width={1132}
+          width={1180}
           brand={
             <Link className="foot-brand" href="/mimikyu" aria-label="Mimikyu">
               <Wordmark />
             </Link>
           }
-          line={L("Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요.", "An agent skill that builds your Figma design as it is, instead of redesigning it.")}
+          line={L("Figma 시안을 그대로 웹 코드로 옮기는 에이전트 스킬이에요.", "An agent skill that builds your Figma design as drawn.")}
           nav={
             <>
-              <Link href="/mimikyu#loop">{L("하는 일", "What it does")}</Link>
               <Link href="/mimikyu#install">{L("설치", "Install")}</Link>
               <a href={GITHUB}>{L("소스 코드", "Source code")}</a>
               <button type="button" lang={other} onClick={() => setLang(other)}>
@@ -77,6 +70,7 @@ const PageStyle = createGlobalStyle<{ $scheme: "light" | "dark"; $lang: "ko" | "
     background: ${(p) => mk[p.$scheme].page};
     color: ${(p) => mk[p.$scheme].ink};
     font: 16px/1.6 ${fonts.text};
+    -webkit-font-smoothing: antialiased;
     word-break: ${(p) => (p.$lang === "ko" ? "keep-all" : "normal")};
     overflow-wrap: ${(p) => (p.$lang === "ko" ? "anywhere" : "normal")};
   }
@@ -88,41 +82,43 @@ const Root = styled.div`
   color: var(--ink);
   font: 16px/1.6 var(--sans);
 
-  h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
+  h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; text-wrap: balance; }
   p { margin: 0; text-wrap: pretty; }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--miss); outline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink-3); outline-offset: 3px; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
   code, pre, .mono { font-family: var(--mono); }
-  &[data-lang="ko"] h1 { word-spacing: -0.28em; }
   img { display: block; max-width: 100%; height: auto; }
 
   .skip { position: absolute; left: -999px; top: 24px; background: var(--ink); color: var(--page); padding: 8px 12px; z-index: 60; }
   .skip:focus { left: 8px; }
 
-  .top { border-bottom: 1px solid var(--line-2); }
-  .top-in { display: flex; align-items: center; justify-content: space-between; max-width: 1180px; height: 56px; margin: 0 auto; padding: 0 24px; }
+  .top { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
+  .top-in { display: flex; align-items: center; justify-content: space-between; max-width: 1228px; height: 64px; margin: 0 auto; padding: 0 24px; }
   .brand { display: inline-flex; color: var(--ink); text-decoration: none; }
-  .wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
-  .wm-symbol { width: 22px; height: 22px; flex: none; }
-  .wm-text { font: 700 15px/1 var(--mono); letter-spacing: 0.02em; text-transform: uppercase; }
-  .nav { display: flex; align-items: center; gap: 0; }
-  .nav-x { padding: 6px 10px; border: 0; background: none; color: var(--ink-2); font: 500 13px/1.2 var(--mono); text-decoration: none; cursor: pointer; }
-  .nav-x:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-  .nav .btn { margin-left: 10px; }
+  .wordmark { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); }
+  .wm-symbol { width: 20px; height: 20px; flex: none; }
+  .wm-text { font: 600 16px/1 var(--display); letter-spacing: -0.01em; }
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nav-x { padding: 6px 10px; border: 0; background: none; color: var(--ink-2); font: 500 13.5px/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: color 0.15s; }
+  .nav-x:hover { color: var(--ink); }
+  .nav .btn { margin-left: 8px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid var(--ink); background: none; color: var(--ink); font: 600 13.5px/1 var(--mono); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.15s, color 0.15s; }
-  .btn:hover { background: var(--sunk); }
-  .btn-ink { background: var(--ink); color: var(--page); }
-  .btn-ink:hover { background: var(--ink); color: var(--page); opacity: 0.86; }
-  .btn-sm { height: 30px; padding: 0 12px; font-size: 12.5px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 8px; color: var(--ink); font: 500 14.5px/1 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: opacity 0.15s, background 0.15s; }
+  .btn-main { background: var(--btn); color: var(--btn-ink); }
+  .btn-main:hover { opacity: 0.88; }
+  .btn-quiet { background: var(--btn-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .btn-quiet:hover { background: var(--line-2); }
+  .btn-sm { height: 32px; padding: 0 12px; font-size: 13.5px; }
 
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1228px; margin: 0 auto; padding: 0 24px; }
+  .foot { border-top: 1px solid var(--line); }
   .foot-brand { text-decoration: none; }
 
-  @media (max-width: 960px) {
-    .nav-x:not(.lang) { display: none; }
+  @media (max-width: 640px) {
+    .hide-sm { display: none; }
     .top-in, .wrap { padding: 0 16px; }
+    .top-in { height: 56px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
