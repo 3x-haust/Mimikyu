@@ -1,8 +1,5 @@
-import { animate, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import styled from "styled-components";
-
-import { ease } from "@axolotl/kit";
 
 import { useL } from "./marks";
 
@@ -37,18 +34,12 @@ function initial(): number | null {
 
 export function Compare() {
   const L = useL();
-  const reduce = useReducedMotion();
   const forced = initial();
-  const [p, setP] = useState(forced ?? (reduce ? 0.5 : 0.12));
+  const [p, setP] = useState(forced ?? 0.46);
   const [touched, setTouched] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef(false);
 
-  useEffect(() => {
-    if (forced !== null || reduce) return;
-    const c = animate(0.12, 0.46, { duration: 1.6, delay: 0.6, ease, onUpdate: setP });
-    return () => c.stop();
-  }, [forced, reduce]);
 
   const a = Math.max(0, Math.min(1, (0.85 - p) / 0.85));
   const run = [...runs].reverse().find((r) => p >= r.from) ?? runs[0];
@@ -85,11 +76,6 @@ export function Compare() {
 
   return (
     <Wrap>
-      <div className="dim dim-top" aria-hidden="true">
-        <span>Figma</span>
-        <span className="dim-mid">{L("끌어서 겹쳐 봐요", "Drag to compare")}</span>
-        <span>{L("차이", "Diff")}</span>
-      </div>
       <Frame
         ref={box}
         data-shot=""
@@ -129,6 +115,18 @@ export function Compare() {
           )}
         </div>
 
+        <i className="ruler" aria-hidden="true" />
+        <span className="tag tag-l" aria-hidden="true">
+          Figma
+        </span>
+        <span className="tag tag-r" aria-hidden="true">
+          {L("차이", "Diff")}
+        </span>
+        {!touched && forced === null && (
+          <span className="hint" aria-hidden="true">
+            {L("손잡이를 끌어 봐요", "Drag the handle")}
+          </span>
+        )}
         <div
           className="handle"
           style={{ left: pct }}
@@ -163,32 +161,12 @@ export function Compare() {
 }
 
 const Wrap = styled.div`
-  .dim {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 22px;
-    margin-bottom: 8px;
-    font: 500 11.5px/1 var(--mono);
-    color: var(--ink-2);
-  }
-  .dim::before {
-    content: "";
-    position: absolute;
-    left: 64px;
-    right: 52px;
-    top: 50%;
-    border-top: 1px solid var(--line-2);
-  }
-  .dim-mid { position: relative; padding: 0 10px; background: var(--page); color: var(--ink-3); }
   .read {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 22px;
     padding: 12px 0;
-    border-bottom: 1px solid var(--line-2);
     font: 500 13px/1 var(--mono);
     color: var(--ink-2);
   }
@@ -197,6 +175,7 @@ const Wrap = styled.div`
   .read b.ok { color: var(--ok); }
   .r-match b { font-size: 15px; }
   .r-gate { color: var(--ink-3); }
+  .r-run { color: var(--ink-3); }
   .r-chip { margin-left: auto; padding: 5px 8px; border: 1px solid currentColor; }
   .r-chip.bad { color: var(--miss); }
   .r-chip.ok { color: var(--ok); }
@@ -237,6 +216,16 @@ const Frame = styled.div`
   .ghost .s { background: none; outline: 1px dashed var(--line-2); outline-offset: -1px; }
   .delta { position: absolute; right: 2.5%; bottom: 3%; font: 600 12px/1 var(--mono); color: var(--miss); }
 
+  .ruler {
+    position: absolute; left: 0; right: 0; top: 0; height: 7px; z-index: 1; pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px 100px) 0 0 / 100% 7px no-repeat,
+      repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10px) 0 0 / 100% 4px no-repeat;
+  }
+  .tag { position: absolute; top: 16px; z-index: 1; font: 500 11px/1 var(--mono); color: var(--ink-3); pointer-events: none; }
+  .tag-l { left: 14px; }
+  .tag-r { right: 14px; }
+  .hint { position: absolute; left: 14px; bottom: 12px; z-index: 1; font: 500 11px/1 var(--mono); color: var(--ink-3); pointer-events: none; }
   .handle { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--ink); outline: none; }
   .knob {
     position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%);

@@ -28,19 +28,10 @@ function Spec({ id, n, label, title, lead, children }: { id?: string; n: string;
   return (
     <Sec id={id} aria-labelledby={`${id ?? n}-title`}>
       <div className="wrap">
-        <div className="rule" aria-hidden="true">
-          <span>
-            {n} · {label}
-          </span>
-        </div>
         <motion.div className="sec-head" {...rise}>
-          <span className="sec-n" aria-hidden="true">
-            {n}
-          </span>
-          <div className="sec-copy">
-            <h2 id={`${id ?? n}-title`}>{title}</h2>
-            {lead && <p className="sec-lead">{lead}</p>}
-          </div>
+          <p className="eyebrow">{label}</p>
+          <h2 id={`${id ?? n}-title`}>{title}</h2>
+          {lead && <p className="sec-lead">{lead}</p>}
         </motion.div>
         {children}
       </div>
@@ -80,17 +71,9 @@ function HeroSection() {
   return (
     <Hero aria-labelledby="hero-title">
       <div className="wrap">
-        <motion.div className="meta" {...enter(0)}>
-          <span>MIMIKYU v0.2.0</span>
-          <span>MIT</span>
-          <span className="meta-end">Claude Code · Codex · pi</span>
-        </motion.div>
-        <motion.h1 id="hero-title" {...enter(1)}>
+        <motion.h1 id="hero-title" {...enter(0)}>
           {L("AI가 시안을 ", "Stop your AI from ")}
-          <span className="px">
-            {L("멋대로", "redesigning")}
-            <i aria-hidden="true" />
-          </span>
+          <span className="px">{L("멋대로", "redesigning")}</span>
           {L(" 바꾸는 거,", " the Figma.")}
           {L(
             <>
@@ -100,30 +83,28 @@ function HeroSection() {
             null,
           )}
         </motion.h1>
-        <motion.div className="intro" {...enter(2)}>
-          <p className="what">{L("Mimikyu는 Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요.", "Mimikyu is an agent skill that builds your Figma design as it is, instead of redesigning it.")}</p>
+        <motion.p className="what" {...enter(1)}>
+          {L("Mimikyu는 Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요.", "Mimikyu is an agent skill that builds your Figma design as it is, instead of redesigning it.")}
+        </motion.p>
+        <motion.div className="actions" {...enter(2)}>
+          <Link className="btn btn-ink" href="/mimikyu#install">
+            {L("설치하기", "Install")}
+          </Link>
+          <a className="btn" href={GITHUB}>
+            GitHub
+          </a>
+          <span className="meta">v0.2.0 · MIT · Claude Code, Codex, pi</span>
+        </motion.div>
+        <motion.div className="stage" {...enter(3)}>
+          <Compare />
           <p className="moment">
             {L(
               "다 만들면 화면을 찍어서 시안 위에 겹쳐 봐요. 어긋난 곳은 몇 px인지 숫자로 나오고, 99% 넘게 맞을 때까지 알아서 고쳐요.",
               "When the page is built, it takes a screenshot and lays it over the design. Anything off comes back as a number, and it keeps fixing until more than 99% matches.",
             )}
           </p>
-          <div className="actions">
-            <Link className="btn btn-ink" href="/mimikyu#install">
-              {L("설치하기", "Install")}
-            </Link>
-            <a className="btn" href={GITHUB}>
-              GitHub
-            </a>
-          </div>
-        </motion.div>
-        <motion.div className="stage" {...enter(3)}>
-          <Compare />
           <p className="note">
-            {L(
-              "왼쪽은 시안, 오른쪽은 만든 화면과 시안의 차이예요. 숫자는 저장소에 있는 예시 포트폴리오를 실제로 돌린 기록이에요(example/portfolio).",
-              "Left is the design, right is the difference between it and your page. The numbers come from a real run on the sample portfolio in the repo (example/portfolio).",
-            )}
+            {L("숫자는 저장소의 예시 포트폴리오를 실제로 돌린 기록이에요(example/portfolio).", "The numbers come from a real run on the sample portfolio in the repo (example/portfolio).")}
           </p>
         </motion.div>
       </div>
@@ -510,98 +491,46 @@ function InstallSection() {
 }
 
 const Hero = styled.section`
-  padding: clamp(36px, 5vw, 64px) 0 clamp(64px, 8vw, 110px);
+  padding: clamp(56px, 8vw, 112px) 0 0;
 
-  .meta {
-    display: flex;
-    gap: 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line-2);
-    font-size: 12px;
-    color: var(--ink-3);
-  }
-  .meta-end { margin-left: auto; }
   h1 {
-    margin-top: clamp(36px, 5vw, 64px);
-    font: 700 clamp(30px, 5.2vw, 72px)/1.14 var(--mono);
+    max-width: 15em;
+    font: 700 clamp(34px, 5.6vw, 76px)/1.12 var(--mono);
     letter-spacing: -0.045em;
   }
   &:is([data-lang="en"] *) h1 { max-width: 13em; }
-  .px { position: relative; display: inline-block; color: var(--miss); }
-  .px i {
-    position: absolute;
-    left: 0.04em;
-    right: 0.04em;
-    bottom: -0.02em;
-    height: 0.14em;
-    border: 2px solid var(--miss);
-    border-top: 0;
+  .px {
+    color: var(--miss);
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.14em;
   }
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-    gap: 14px 40px;
-    align-items: start;
-    margin-top: clamp(28px, 3.5vw, 44px);
-  }
-  .what { font-weight: 600; font-size: 15px; }
-  .moment { color: var(--ink-2); font-size: 14.5px; }
-  .actions { display: flex; gap: 8px; }
-  .stage { margin-top: clamp(40px, 5vw, 64px); }
-  .note { margin-top: 12px; font-size: 12px; color: var(--ink-3); max-width: 760px; }
+  .what { max-width: 34em; margin-top: clamp(20px, 2.4vw, 28px); font: 400 clamp(17px, 1.5vw, 20px)/1.55 var(--sans); color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: clamp(28px, 3vw, 36px); }
+  .meta { margin-left: 12px; font: 500 12px/1 var(--mono); color: var(--ink-3); }
+  .stage { margin-top: clamp(56px, 7vw, 96px); }
+  .moment { max-width: 44em; margin-top: 18px; font: 400 15.5px/1.6 var(--sans); color: var(--ink-2); }
+  .note { margin-top: 6px; font: 400 12.5px/1.5 var(--sans); color: var(--ink-3); }
 
-  @media (max-width: 960px) {
-    .intro { grid-template-columns: 1fr; }
-  }
   @media (max-width: 640px) {
-    .meta span:nth-child(2) { display: none; }
+    .meta { flex-basis: 100%; margin: 6px 0 0; }
   }
 `;
 
 const Sec = styled.section`
-  padding: clamp(64px, 8vw, 112px) 0 0;
+  padding: clamp(112px, 13vw, 184px) 0 0;
 
-  .rule {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    height: 14px;
-    border-left: 1px solid var(--line-2);
-    border-right: 1px solid var(--line-2);
-    font: 500 11px/14px var(--mono);
-    color: var(--ink-3);
-  }
-  .rule::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    border-top: 1px solid var(--line-2);
-  }
-  .rule span { position: relative; padding: 0 10px; background: var(--page); }
-
-  .sec-head {
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 24px;
-    margin: 36px 0 40px;
-  }
-  .sec-n { font: 700 clamp(40px, 5vw, 64px)/0.9 var(--mono); letter-spacing: -0.06em; color: var(--line-2); }
-  .sec-copy { display: grid; gap: 14px; max-width: 760px; }
-  h2 { font: 700 clamp(24px, 3vw, 38px)/1.25 var(--mono); letter-spacing: -0.04em; }
-  .sec-lead { color: var(--ink-2); font-size: 14.5px; }
-
-  @media (max-width: 960px) {
-    .sec-head { grid-template-columns: 1fr; gap: 10px; margin: 28px 0 28px; }
-    .sec-n { font-size: 32px; }
-  }
+  .sec-head { display: grid; gap: 16px; max-width: 760px; margin-bottom: clamp(36px, 4vw, 52px); }
+  .eyebrow { font: 500 12.5px/1 var(--mono); color: var(--ink-3); }
+  h2 { font: 700 clamp(28px, 3.4vw, 44px)/1.2 var(--sans); letter-spacing: -0.03em; }
+  &:is([data-lang="ko"] *) h2 { letter-spacing: -0.015em; }
+  .sec-lead { font: 400 clamp(16px, 1.3vw, 18px)/1.65 var(--sans); color: var(--ink-2); }
 `;
 
 const Why = styled.div`
   .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); }
   .cells li { border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
-  .cells p { padding: 14px 16px; font-size: 14px; font-weight: 600; border-top: 1px solid var(--line); }
+  .cells p { padding: 16px 18px; font-size: 15.5px; font-weight: 600; border-top: 1px solid var(--line); }
   .k { color: var(--ink-3); font-weight: 500; margin-right: 4px; }
   .cell-art { position: relative; height: 190px; display: grid; place-items: center; overflow: hidden; }
 
@@ -626,8 +555,8 @@ const Why = styled.div`
   .art-btn .gap { position: absolute; left: 16px; width: 28px; top: 62px; height: 8px; border: 1px solid var(--miss); border-top: 0; }
   .art-btn .dim { position: absolute; left: 6px; top: 76px; font-size: 12px; color: var(--miss); white-space: nowrap; }
 
-  .says { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; margin-top: 40px; align-items: center; }
-  .says p { font-size: 14px; color: var(--ink-2); }
+  .says { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; margin-top: 48px; align-items: center; }
+  .says p { font-size: 15.5px; color: var(--ink-2); }
   .says pre { margin: 0; display: grid; gap: 6px; padding: 18px 20px; background: var(--term); color: var(--term-ink); font: 500 clamp(12.5px, 1.3vw, 15px)/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
   .says b { font-weight: 600; color: var(--term-dim); margin-right: 8px; }
   .says em { font-style: normal; color: #ff7aa0; }
@@ -643,16 +572,16 @@ const Steps = styled.ol`
   border-top: 1px solid var(--line-2);
   li {
     display: grid;
-    grid-template-columns: 200px 220px minmax(0, 1fr);
+    grid-template-columns: 56px 220px minmax(0, 1fr);
     gap: 24px;
-    padding: 20px 0;
+    padding: 22px 0;
     border-bottom: 1px solid var(--line);
     align-items: baseline;
   }
-  .no { font-size: 13px; color: var(--ink-3); }
+  .no { font: 500 13px/1.6 var(--mono); color: var(--ink-3); }
   .file { font-size: 13px; color: var(--ink); }
-  h3 { font-size: 16px; margin-bottom: 4px; letter-spacing: -0.02em; }
-  .what p { color: var(--ink-2); font-size: 14px; }
+  h3 { font-size: 17px; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .what p { color: var(--ink-2); font-size: 15.5px; }
   .again .no { color: var(--miss); }
   .again .what p { color: var(--ink); font-weight: 600; }
 
@@ -670,13 +599,14 @@ const Signals = styled.div`
   border-left: 1px solid var(--line-2);
 
   figure { margin: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 18px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
-  figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+  figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
+  figcaption span { font-size: 13px; }
   figcaption code { font-weight: 700; }
   figcaption span { color: var(--ink-3); }
   .grid9 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .cell { display: grid; gap: 12px; align-content: space-between; min-height: 80px; padding: 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .cell span { font-size: 10.5px; color: var(--ink-3); }
-  .cell b { font-size: 21px; font-weight: 600; letter-spacing: -0.03em; color: var(--ok); }
+  .cell span { font: 500 10.5px/1.2 var(--mono); color: var(--ink-3); }
+  .cell b { font-family: var(--mono); font-size: 21px; font-weight: 600; letter-spacing: -0.03em; color: var(--ok); }
   .cell.miss { background: var(--miss-soft); }
   .cell.miss b { color: var(--miss); }
   .term { margin: 0; display: grid; align-content: start; gap: 6px; padding: 16px 18px; background: var(--term); color: var(--term-ink); font: 500 13px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -685,8 +615,8 @@ const Signals = styled.div`
   .term .x { font-style: normal; color: #ff7aa0; margin-right: 6px; }
   .term em { font-style: normal; color: #ff7aa0; }
   .props { display: flex; flex-wrap: wrap; gap: 0; border-left: 1px solid var(--line); }
-  .props li { padding: 4px 8px; border: 1px solid var(--line); border-left: 0; font-size: 11.5px; color: var(--ink-2); }
-  .fig-note { font-size: 13px; color: var(--ink-2); }
+  .props li { padding: 4px 8px; border: 1px solid var(--line); border-left: 0; font: 500 11.5px/1.4 var(--mono); color: var(--ink-2); }
+  .fig-note { font-size: 14.5px; color: var(--ink-2); }
 
   @media (max-width: 960px) {
     grid-template-columns: 1fr;
@@ -703,11 +633,11 @@ const Gates = styled.div`
   gap: 40px;
   align-items: start;
   .checks { border-top: 1px solid var(--line-2); }
-  .checks li { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
-  .box { color: var(--ok); font-weight: 700; flex: none; }
+  .checks li { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .box { font-family: var(--mono); color: var(--ok); font-weight: 700; flex: none; }
   .stop { padding: 18px; border: 1px dashed var(--miss); }
-  .stop h3 { font-size: 15px; margin-bottom: 8px; color: var(--miss); }
-  .stop p { font-size: 13.5px; color: var(--ink-2); }
+  .stop h3 { font-size: 16px; margin-bottom: 8px; color: var(--miss); }
+  .stop p { font-size: 15px; color: var(--ink-2); }
   @media (max-width: 960px) {
     grid-template-columns: 1fr;
   }
@@ -720,8 +650,8 @@ const Details = styled.ul`
   li { display: grid; align-content: start; gap: 10px; padding: 20px 20px 4px 0; }
   li + li { padding-left: 20px; border-left: 1px solid var(--line); }
   code { font-size: 12px; color: var(--miss); }
-  h3 { font-size: 16px; letter-spacing: -0.02em; }
-  p { color: var(--ink-2); font-size: 14px; }
+  h3 { font-size: 17px; letter-spacing: -0.01em; }
+  p { color: var(--ink-2); font-size: 15px; }
   .nw { white-space: nowrap; }
   @media (max-width: 960px) {
     grid-template-columns: 1fr;
@@ -735,15 +665,15 @@ const Install = styled.div`
   gap: 40px;
   padding-bottom: clamp(48px, 6vw, 88px);
   .ins { border-top: 1px solid var(--line-2); }
-  .ins li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .ins li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
   .ins li > div { display: grid; gap: 12px; min-width: 0; }
-  .no { font-size: 13px; color: var(--ink-3); }
-  .ins p { font-size: 14.5px; }
+  .no { font: 500 13px/1.6 var(--mono); color: var(--ink-3); }
+  .ins p { font-size: 16px; }
   .ex { display: block; padding: 10px 12px; border: 1px solid var(--line-2); font-size: 12.5px; overflow-wrap: anywhere; }
   .reqs { display: grid; gap: 12px; align-content: start; padding: 18px; border: 1px solid var(--line-2); }
-  .reqs-h { font-size: 12px; color: var(--ink-3); }
-  .reqs ul { display: grid; gap: 4px; font-size: 14px; }
-  .reqs-note { font-size: 13px; color: var(--ink-2); }
+  .reqs-h { font: 500 12px/1 var(--mono); color: var(--ink-3); }
+  .reqs ul { display: grid; gap: 4px; font-size: 15px; }
+  .reqs-note { font-size: 14px; color: var(--ink-2); }
   .reqs .btn { justify-self: start; margin-top: 4px; }
   @media (max-width: 960px) {
     grid-template-columns: 1fr;

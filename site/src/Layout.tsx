@@ -3,8 +3,7 @@ import styled, { createGlobalStyle, useTheme } from "styled-components";
 
 import { fonts, Link, SiteFooter, usePrefs } from "@axolotl/kit";
 
-import { mk, mkCss, RULER } from "./design";
-import { Instrument } from "./Instrument";
+import { mk, mkCss } from "./design";
 import { GITHUB, Wordmark, useL, useLang } from "./marks";
 
 export function MimikyuLayout({ children }: { children: ReactNode }) {
@@ -17,7 +16,6 @@ export function MimikyuLayout({ children }: { children: ReactNode }) {
   return (
     <Root data-scheme={scheme} data-lang={lang}>
       <PageStyle $scheme={scheme} $lang={lang} />
-      <Instrument />
       <Link className="skip" href="#main">
         {L("본문 바로가기", "Skip to content")}
       </Link>
@@ -78,7 +76,7 @@ const PageStyle = createGlobalStyle<{ $scheme: "light" | "dark"; $lang: "ko" | "
   html body {
     background: ${(p) => mk[p.$scheme].page};
     color: ${(p) => mk[p.$scheme].ink};
-    font: 15px/1.6 ${fonts.mono};
+    font: 16px/1.6 ${fonts.text};
     word-break: ${(p) => (p.$lang === "ko" ? "keep-all" : "normal")};
     overflow-wrap: ${(p) => (p.$lang === "ko" ? "anywhere" : "normal")};
   }
@@ -87,21 +85,20 @@ const PageStyle = createGlobalStyle<{ $scheme: "light" | "dark"; $lang: "ko" | "
 const Root = styled.div`
   ${mkCss}
 
-  padding: ${RULER}px 0 0 ${RULER}px;
   color: var(--ink);
-  font: 15px/1.6 var(--mono);
+  font: 16px/1.6 var(--sans);
 
   h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
   p { margin: 0; text-wrap: pretty; }
   a { color: inherit; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--miss); outline-offset: 3px; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
-  &[data-lang="ko"] { word-spacing: -0.14em; }
-  &[data-lang="ko"] h1, &[data-lang="ko"] h2 { word-spacing: -0.28em; }
+  code, pre, .mono { font-family: var(--mono); }
+  &[data-lang="ko"] h1 { word-spacing: -0.28em; }
   img { display: block; max-width: 100%; height: auto; }
 
   .skip { position: absolute; left: -999px; top: 24px; background: var(--ink); color: var(--page); padding: 8px 12px; z-index: 60; }
-  .skip:focus { left: 26px; }
+  .skip:focus { left: 8px; }
 
   .top { border-bottom: 1px solid var(--line-2); }
   .top-in { display: flex; align-items: center; justify-content: space-between; max-width: 1180px; height: 56px; margin: 0 auto; padding: 0 24px; }
@@ -121,7 +118,6 @@ const Root = styled.div`
   .btn-sm { height: 30px; padding: 0 12px; font-size: 12.5px; }
 
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  .foot { padding-right: ${RULER}px; }
   .foot-brand { text-decoration: none; }
 
   @media (max-width: 960px) {

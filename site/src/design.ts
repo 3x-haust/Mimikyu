@@ -48,10 +48,9 @@ export const mkDark: Partial<typeof mkLight> = {
 export const mk = { light: mkLight, dark: { ...mkLight, ...mkDark } };
 
 export const mkCss = `
-${cssVars({ ...mkLight, mono: fonts.mono })}
+${cssVars({ ...mkLight, mono: fonts.mono, sans: fonts.text })}
 &[data-scheme="dark"] {
 ${cssVars(mkDark)}
 }
 `;
 
-export const RULER = 18;
