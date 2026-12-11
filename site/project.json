@@ -14,12 +14,12 @@
   },
   "card": {
     "line": [
-      "시안이랑 2px 다른 거, 이제 안 찾아도 돼요.",
-      "Stop hunting for the 2px."
+      "AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요.",
+      "Stop your AI from redesigning the Figma."
     ],
     "rest": [
-      "Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요. 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요.",
-      "An agent skill that turns a Figma design into a web page, then screenshots it and keeps fixing until over 99% matches."
+      "Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요. 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요.",
+      "An agent skill that builds your Figma design as it is instead of redesigning it, then screenshots the page and keeps fixing until over 99% matches."
     ],
     "status": [
       "에이전트 스킬 · 무료",
@@ -40,17 +40,17 @@
     {
       "path": "",
       "title": [
-        "Mimikyu: 시안이랑 2px 다른 거, 이제 안 찾아도 돼요",
-        "Mimikyu: stop hunting for the 2px"
+        "Mimikyu: AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요",
+        "Mimikyu: stop your AI from redesigning the Figma"
       ],
       "description": [
-        "Mimikyu는 Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요. 만든 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
-        "Mimikyu is an agent skill that turns a Figma design into a web page. It screenshots the page, lays it over the design and keeps fixing until more than 99% matches. Works in Claude Code, Codex and pi."
+        "Mimikyu는 Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요. 만든 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
+        "Mimikyu is an agent skill that builds your Figma design as it is, instead of redesigning it. It screenshots the page, lays it over the design and keeps fixing until more than 99% matches. Works in Claude Code, Codex and pi."
       ],
       "image": "og/home.png",
       "imageAlt": [
-        "Mimikyu: 시안이랑 2px 다른 거, 이제 안 찾아도 돼요.",
-        "Mimikyu: stop hunting for the 2px."
+        "Mimikyu: AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요.",
+        "Mimikyu: Stop your AI from redesigning the Figma."
       ],
       "schema": {
         "@type": "SoftwareApplication",

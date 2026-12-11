@@ -55,7 +55,7 @@ export function MimikyuLayout({ children }: { children: ReactNode }) {
               <Wordmark />
             </Link>
           }
-          line={L("Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요.", "An agent skill that turns a Figma design into a web page.")}
+          line={L("Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요.", "An agent skill that builds your Figma design as it is, instead of redesigning it.")}
           nav={
             <>
               <Link href="/mimikyu#loop">{L("하는 일", "What it does")}</Link>

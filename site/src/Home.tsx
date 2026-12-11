@@ -86,22 +86,22 @@ function HeroSection() {
           <span className="meta-end">Claude Code · Codex · pi</span>
         </motion.div>
         <motion.h1 id="hero-title" {...enter(1)}>
-          {L("시안이랑 ", "Stop hunting for the ")}
+          {L("AI가 시안을 ", "Stop your AI from ")}
           <span className="px">
-            2px
+            {L("멋대로", "redesigning")}
             <i aria-hidden="true" />
           </span>
-          {L(" 다른 거,", ".")}
+          {L(" 바꾸는 거,", " the Figma.")}
           {L(
             <>
               <br />
-              이제 안 찾아도 돼요.
+              이제 안 봐도 돼요.
             </>,
             null,
           )}
         </motion.h1>
         <motion.div className="intro" {...enter(2)}>
-          <p className="what">{L("Mimikyu는 Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요.", "Mimikyu is an agent skill that turns a Figma design into a web page.")}</p>
+          <p className="what">{L("Mimikyu는 Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요.", "Mimikyu is an agent skill that builds your Figma design as it is, instead of redesigning it.")}</p>
           <p className="moment">
             {L(
               "다 만들면 화면을 찍어서 시안 위에 겹쳐 봐요. 어긋난 곳은 몇 px인지 숫자로 나오고, 99% 넘게 맞을 때까지 알아서 고쳐요.",
@@ -136,7 +136,7 @@ function WhySection() {
   const tiles: { key: string; title: string; art: ReactNode }[] = [
     {
       key: "color",
-      title: L("색이 살짝 달라요", "The colour is a shade off"),
+      title: L("색이 바뀌어 있어요", "The colour has changed"),
       art: (
         <div className="art-color">
           <span className="sw a" />
@@ -160,7 +160,7 @@ function WhySection() {
     },
     {
       key: "button",
-      title: L("버튼이 16px 왼쪽에 있어요", "The button is 16px to the left"),
+      title: L("버튼이 16px 옮겨 가 있어요", "The button has moved 16px"),
       art: (
         <div className="art-btn">
           <span className="bt bt-a" />
@@ -175,10 +175,10 @@ function WhySection() {
     <Spec
       n="01"
       label={L("문제", "The problem")}
-      title={L("눈으로 보면 다 맞아 보여요.", "By eye, it all looks right.")}
+      title={L("똑같이 만들라고 해도 바꿔요.", "Ask for an exact copy and it still changes things.")}
       lead={L(
-        "AI가 만든 화면은 거의 맞아요. 그런데 색이 살짝 다르고, 글자가 2px 내려가 있고, 버튼이 16px 왼쪽에 있어요. 눈으로 찾으면 고칠 때도 감으로 고쳐요.",
-        "AI-built pages are almost right. The colour is a shade off, a line sits 2px low, a button is 16px to the left. Find it by eye and you fix it by guessing.",
+        "“이거랑 똑같이 만들어” 해도 AI는 글꼴을 바꾸고, 간격을 바꾸고, 시안에 없는 디자인까지 알아서 만들어요. 캡처를 주고 비교해 보라고 해도 다른 곳을 못 찾아서, 결국 사람이 눈으로 찾게 돼요.",
+        "Say “make it exactly like this” and the AI still swaps the font, changes the spacing and invents parts that aren't in the design. Hand it a screenshot to compare and it still can't see the difference, so you end up hunting by eye.",
       )}
     >
       <Why>
@@ -195,7 +195,7 @@ function WhySection() {
           ))}
         </ul>
         <motion.div className="says" {...rise}>
-          <p>{L("Mimikyu는 “좀 다르네요” 대신 이렇게 알려 줘요.", "Instead of “looks a bit off”, Mimikyu tells you this:")}</p>
+          <p>{L("Mimikyu는 틀린 곳을 이렇게 숫자로 잡아내요.", "Mimikyu catches it, with numbers:")}</p>
           <pre>
             <span>
               <b>CTA x</b> expected 436.5 / <em>actual 373.0</em>
@@ -372,7 +372,7 @@ function GatesSection() {
       n="04"
       label={L("끝나는 기준", "When it stops")}
       title={L("다 맞아야 끝나요.", "It stops when everything matches.")}
-      lead={L("하나라도 안 맞으면 고치고 다시 찍어요. “이 정도면 됐다”고 혼자 정하지 않아요.", "If one check fails, it fixes and shoots again. It never decides “close enough” on its own.")}
+      lead={L("하나라도 안 맞으면 고치고 다시 찍어요. 틀린 곳은 Mimikyu가 먼저 잡아내니까, AI한테 화낼 일이 없어요.", "If one check fails, it fixes and shoots again. It catches the mistakes first, so you don't end up arguing with your AI.")}
     >
       <Gates>
         <ul className="checks">
@@ -429,6 +429,14 @@ function DetailsSection() {
         "If the screenshot and the design differ in size, it fails instead of stretching one to fit. You can also check for overlapping text at phone width.",
       ),
       code: "--viewport-width 390",
+    },
+    {
+      title: L("다른 에이전트가 고칠 곳을 짚어 줄 수도 있어요", "Another agent can point out fixes"),
+      body: L(
+        "원하면 읽기만 하는 검토 에이전트를 붙여요. 잰 숫자를 보고 고칠 곳을 다섯 개까지 짚어 주고, 코드는 건드리지 않아요. 끝났는지는 여전히 겹쳐 보기와 글자 재기가 정해요.",
+        "Optionally, add a reviewer agent that only reads. It looks at the measurements and names up to five fixes with numbers, and never edits code. The overlay and the text check still decide when it's done.",
+      ),
+      code: "visual-map.json",
     },
   ];
   return (
@@ -707,7 +715,7 @@ const Gates = styled.div`
 
 const Details = styled.ul`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--line-2);
   li { display: grid; align-content: start; gap: 10px; padding: 20px 20px 4px 0; }
   li + li { padding-left: 20px; border-left: 1px solid var(--line); }
