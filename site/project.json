@@ -14,16 +14,16 @@
   },
   "card": {
     "line": [
-      "Figma 디자인을 재 가며 똑같이 옮겨요.",
-      "Copies a Figma design into code, measured."
+      "시안이랑 2px 다른 거, 이제 안 찾아도 돼요.",
+      "Stop hunting for the 2px."
     ],
     "rest": [
-      "스크린샷을 찍어 픽셀과 좌표를 재고, 99%를 넘을 때까지 고치는 에이전트 스킬이에요.",
-      "An agent skill that screenshots the page, measures pixels and positions, and fixes until it is over 99%."
+      "Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요. 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요.",
+      "An agent skill that turns a Figma design into a web page, then screenshots it and keeps fixing until over 99% matches."
     ],
     "status": [
-      "에이전트 스킬",
-      "Agent skill"
+      "에이전트 스킬 · 무료",
+      "Agent skill · Free"
     ],
     "shot": {
       "light": "card-light.webp",
@@ -32,25 +32,25 @@
       "height": 700
     },
     "stage": {
-      "light": "linear-gradient(rgb(18 19 22 / 0.045) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgb(18 19 22 / 0.045) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(70% 90% at 100% 100%, rgb(230 46 92 / 0.1) 0%, transparent 60%), linear-gradient(160deg, #f8f7f3, #ecebe4)",
-      "dark": "linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(70% 90% at 100% 100%, rgb(255 92 130 / 0.14) 0%, transparent 60%), linear-gradient(160deg, #1a1b1e, #0f1012)"
+      "light": "radial-gradient(90% 120% at 100% 0%, #f7efc6 0%, transparent 55%), radial-gradient(80% 100% at 0% 100%, #f8d6e2 0%, transparent 60%), linear-gradient(140deg, #fbebf1, #f7f1e7 55%, #f8f3dc)",
+      "dark": "radial-gradient(90% 120% at 100% 0%, rgb(245 222 120 / 0.26) 0%, transparent 55%), radial-gradient(80% 100% at 0% 100%, rgb(255 120 160 / 0.3) 0%, transparent 60%), linear-gradient(140deg, #26141c, #1e171b 55%, #242010)"
     }
   },
   "pages": [
     {
       "path": "",
       "title": [
-        "Mimikyu: Figma 디자인을 똑같이 옮기는 에이전트 스킬",
-        "Mimikyu: an agent skill that copies Figma designs exactly"
+        "Mimikyu: 시안이랑 2px 다른 거, 이제 안 찾아도 돼요",
+        "Mimikyu: stop hunting for the 2px"
       ],
       "description": [
-        "Figma 디자인을 웹 코드로 옮기고, 스크린샷을 찍어 픽셀과 좌표를 재요. 99%를 넘을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
-        "Turns a Figma design into web code, screenshots it, and measures pixels and positions. It keeps fixing until the match is over 99%. Works in Claude Code, Codex and pi."
+        "Mimikyu는 Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요. 만든 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
+        "Mimikyu is an agent skill that turns a Figma design into a web page. It screenshots the page, lays it over the design and keeps fixing until more than 99% matches. Works in Claude Code, Codex and pi."
       ],
       "image": "og/home.png",
       "imageAlt": [
-        "Mimikyu: 비슷하게 말고, 똑같이.",
-        "Mimikyu: not close. Exact."
+        "Mimikyu: 시안이랑 2px 다른 거, 이제 안 찾아도 돼요.",
+        "Mimikyu: stop hunting for the 2px."
       ],
       "schema": {
         "@type": "SoftwareApplication",

@@ -26,10 +26,10 @@ export function MimikyuLayout({ children }: { children: ReactNode }) {
           </Link>
           <nav className="nav" aria-label={L("사이트", "Site")}>
             <Link className="nav-x" href="/mimikyu#loop">
-              {L("동작 방식", "How it works")}
+              {L("하는 일", "What it does")}
             </Link>
             <Link className="nav-x" href="/mimikyu#gates">
-              {L("완료 조건", "Gates")}
+              {L("끝나는 기준", "When it stops")}
             </Link>
             <a className="nav-x" href={GITHUB}>
               GitHub
@@ -52,10 +52,10 @@ export function MimikyuLayout({ children }: { children: ReactNode }) {
             <Wordmark />
           </Link>
         }
-        line={L("Figma 디자인을 재 가며 똑같이 옮기는 에이전트 스킬이에요.", "An agent skill that copies a Figma design into code, and measures until it matches.")}
+        line={L("Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요.", "An agent skill that turns a Figma design into a web page.")}
         nav={
           <>
-            <Link href="/mimikyu#loop">{L("동작 방식", "How it works")}</Link>
+            <Link href="/mimikyu#loop">{L("하는 일", "What it does")}</Link>
             <Link href="/mimikyu#install">{L("설치", "Install")}</Link>
             <a href={GITHUB}>{L("소스 코드", "Source code")}</a>
             <button type="button" lang={other} onClick={() => setLang(other)}>

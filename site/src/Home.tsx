@@ -57,21 +57,23 @@ function HeroSection() {
     <Hero aria-labelledby="hero-title">
       <div className="wrap">
         <div className="hero-head">
-          <motion.p className="kicker mono" {...enter(0)}>
-            Figma → code → screenshot → diff → fix
-          </motion.p>
           <motion.h1 id="hero-title" {...enter(1)}>
-            {L("비슷하게 말고,", "Not close.")}
+            {L("시안이랑 2px 다른 거,", "Stop hunting")}
             <br />
-            <span className="h-exact">{L("똑같이.", "Exact.")}</span>
+            <span className="h-exact">{L("이제 안 찾아도 돼요.", "for the 2px.")}</span>
           </motion.h1>
           <motion.div className="hero-side" {...enter(2)}>
-            <p className="lede">
-              {L(
-                "Mimikyu는 Figma 디자인을 웹 코드로 옮기는 에이전트 스킬이에요. 눈으로 비교하지 않아요. 스크린샷을 찍어 픽셀과 좌표를 재고, 99%를 넘을 때까지 고쳐요.",
-                "Mimikyu is an agent skill that turns a Figma design into web code. It never compares by eye. It screenshots the page, measures pixels and positions, and keeps fixing until the match is over 99%.",
-              )}
-            </p>
+            <div className="lede">
+              <p className="lede-what">
+                {L("Mimikyu는 Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요.", "Mimikyu is an agent skill that turns a Figma design into a web page.")}
+              </p>
+              <p>
+                {L(
+                  "다 만들면 화면을 찍어서 시안 위에 겹쳐 봐요. 어긋난 곳은 몇 px인지 숫자로 나오고, 99% 넘게 맞을 때까지 알아서 고쳐요.",
+                  "When the page is built, it takes a screenshot and lays it over the design. Anything off comes back as a number, and it keeps fixing until more than 99% matches.",
+                )}
+              </p>
+            </div>
             <div className="actions">
               <Link className="btn btn-ink" href="/mimikyu#install">
                 {L("설치하기", "Install")}
@@ -80,15 +82,15 @@ function HeroSection() {
                 GitHub
               </a>
             </div>
-            <p className="works mono">Claude Code · Codex · pi</p>
+            <p className="works">{L("Claude Code, Codex, pi에서 써요", "Works in Claude Code, Codex and pi")}</p>
           </motion.div>
         </div>
         <motion.div className="hero-stage" {...enter(3)}>
           <Stage />
           <p className="stage-note">
             {L(
-              "숫자는 저장소의 예시 포트폴리오(example/portfolio)를 돌렸을 때 기록된 전체 일치율이에요.",
-              "The numbers are the overall match recorded when the loop ran on the sample portfolio in the repo (example/portfolio).",
+              "숫자는 저장소에 있는 예시 포트폴리오를 실제로 돌린 기록이에요(example/portfolio).",
+              "These numbers come from a real run on the sample portfolio in the repo (example/portfolio).",
             )}
           </p>
         </motion.div>
@@ -102,7 +104,7 @@ function WhySection() {
   const tiles: { key: string; title: string; art: ReactNode }[] = [
     {
       key: "color",
-      title: L("색이 살짝 달라요", "The colour is slightly off"),
+      title: L("색이 살짝 달라요", "The colour is a shade off"),
       art: (
         <div className="art-color">
           <span className="sw a" />
@@ -113,7 +115,7 @@ function WhySection() {
     },
     {
       key: "text",
-      title: L("글자가 2px 어긋나요", "The text sits 2px off"),
+      title: L("글자가 2px 내려가 있어요", "The text sits 2px low"),
       art: (
         <div className="art-text">
           <span className="glyph">Ag</span>
@@ -141,11 +143,11 @@ function WhySection() {
     <Why aria-labelledby="why-title">
       <div className="wrap">
         <motion.div className="why-head" {...rise}>
-          <h2 id="why-title">{L("눈으로 보면 다 비슷해 보여요.", "By eye, everything looks close.")}</h2>
+          <h2 id="why-title">{L("눈으로 보면 다 맞아 보여요.", "By eye, it all looks right.")}</h2>
           <p>
             {L(
-              "AI가 만든 화면은 늘 거의 맞아요. 문제는 그 거의예요. 다르다는 걸 눈으로 판단하면, 고치는 것도 추측이 돼요.",
-              "AI-built screens are always almost right. The trouble is the almost. When you judge the difference by eye, the fix is a guess too.",
+              "AI가 만든 화면은 거의 맞아요. 그런데 색이 살짝 다르고, 글자가 2px 내려가 있고, 버튼이 16px 왼쪽에 있어요. 눈으로 찾으면 고칠 때도 감으로 고쳐요.",
+              "AI-built pages are almost right. The colour is a shade off, a line sits 2px low, a button is 16px to the left. Find it by eye and you fix it by guessing.",
             )}
           </p>
         </motion.div>
@@ -161,7 +163,7 @@ function WhySection() {
         </ul>
         <motion.div className="says" {...rise}>
           <p className="says-lead">
-            {L("Mimikyu는 “달라 보여요”라고 하지 않아요. 이렇게 말해요.", "Mimikyu never says “it looks different”. It says this:")}
+            {L("Mimikyu는 “좀 다르네요” 대신 이렇게 알려 줘요.", "Instead of “looks a bit off”, Mimikyu tells you this:")}
           </p>
           <pre className="says-out">
             <span>
@@ -182,45 +184,45 @@ function LoopSection() {
   const steps: [string, string, string][] = [
     [
       "figma-data.json",
-      L("디자인을 한 번만 뽑아요", "Pull the design once"),
-      L("Figma MCP나 API로 한 번 뽑아 두고 끝까지 써요. 코드도, 검사도 이 파일을 기준으로 해요.", "Extracted once through Figma MCP or the API, then reused. The code and the checks both read this file."),
+      L("시안 값을 한 번 받아 와요", "It reads the design once"),
+      L("Figma에서 색, 위치, 글자 크기를 한 번 받아서 파일로 둬요. 만들 때도, 검사할 때도 이 파일을 봐요.", "Colours, positions and font sizes come from Figma once and sit in a file. Building and checking both read that file."),
     ],
     [
       "src/",
-      L("원하는 스택으로 만들어요", "Build in your stack"),
-      L("React, Vue, 그냥 HTML, 쓰던 프로젝트 무엇이든요. 말하지 않으면 먼저 물어봐요.", "React, Vue, plain HTML or your existing project. If you don't say, it asks first."),
+      L("쓰는 스택으로 만들어요", "It builds in your stack"),
+      L("React, Vue, 그냥 HTML, 쓰던 프로젝트 다 돼요. 말 안 하면 먼저 물어봐요.", "React, Vue, plain HTML or the project you already have. If you don't say, it asks."),
     ],
     [
       "screenshots/v1.png",
-      L("전체 페이지를 찍어요", "Capture the full page"),
-      L("움직임을 끄고, 스크롤로 나타나는 부분과 이미지를 다 띄운 뒤에 찍어요.", "Motion off, scroll-in reveals triggered and images decoded before the shot."),
+      L("페이지 전체를 찍어요", "It screenshots the whole page"),
+      L("애니메이션은 끄고, 스크롤하면 나오는 부분과 이미지까지 다 띄운 다음 찍어요.", "Animations off, and everything that appears on scroll loaded first, images too."),
     ],
     [
       "compare.py",
-      L("픽셀을 겹쳐 봐요", "Compare the pixels"),
-      L("디자인 PNG와 겹쳐 전체 %, 아홉 구역 %, 히트맵을 내요.", "Against the design PNG: overall %, nine region %, and a heatmap."),
+      L("시안 위에 겹쳐 봐요", "It lays it over the design"),
+      L("시안 PNG와 겹쳐서 전체가 몇 % 맞는지, 화면을 아홉 칸으로 나눠 칸마다 몇 % 맞는지 봐요.", "Against the design PNG: how much matches overall, and in each of nine squares."),
     ],
     [
       "verify.ts",
-      L("글자마다 값을 재요", "Measure every text node"),
-      L("위치, 색, 크기, 굵기, 줄 간격, 자간을 figma-data.json과 하나씩 맞춰 봐요.", "Position, colour, size, weight, line height and letter spacing, each against figma-data.json."),
+      L("글자 하나하나를 재요", "It measures every piece of text"),
+      L("글자마다 위치, 색, 크기, 굵기, 줄 간격, 자간이 시안 값과 같은지 봐요.", "Position, colour, size, weight, line height and letter spacing, each checked against the design."),
     ],
     [
       "fix",
-      L("큰 것부터 고쳐요", "Fix the big things first"),
-      L("구조 → 위치와 크기 → 글자와 색 → 테두리와 그림자 → 1px. 값은 측정 결과에서 그대로 가져와요.", "Structure → position and size → type and colour → borders and shadows → 1px. Values come straight from the measurements."),
+      L("큰 것부터 고쳐요", "It fixes the big things first"),
+      L("자리와 크기를 먼저 고치고, 글자와 색, 테두리와 그림자 순서로 고친 다음 마지막에 1px을 맞춰요. 고칠 값은 잰 숫자에서 그대로 가져와요.", "Layout and size first, then type and colour, then borders and shadows, then the last pixel. New values come straight from the measurements."),
     ],
   ];
   return (
     <Loop id="loop" aria-labelledby="loop-title">
       <div className="wrap loop-grid">
         <motion.div className="loop-head" {...rise}>
-          <p className="kicker mono">{L("동작 방식", "How it works")}</p>
-          <h2 id="loop-title">{L("재고, 고치고, 다시 재요.", "Measure, fix, measure again.")}</h2>
+          <p className="kicker">{L("하는 일", "What it does")}</p>
+          <h2 id="loop-title">{L("찍고, 재고, 고치고, 다시 찍어요.", "Shoot, measure, fix, shoot again.")}</h2>
           <p>
             {L(
-              "Figma 링크와 프로젝트 이름만 주면 스킬이 이 순서를 끝까지 돌려요. 사람이 “여기 좀 달라”고 말할 필요가 없어요.",
-              "Hand it a Figma link and a project name, and the skill runs this order to the end. Nobody has to say “this bit looks off”.",
+              "에이전트에게 Figma 링크와 프로젝트 이름만 보내면 돼요. 그다음은 알아서 이 순서로 해요.",
+              "Send your agent a Figma link and a project name. It does the rest, in this order.",
             )}
           </p>
         </motion.div>
@@ -239,7 +241,7 @@ function LoopSection() {
             <span className="n mono" aria-hidden="true">
               ↺
             </span>
-            <p>{L("03번으로 돌아가 다시 찍어요. 완료 조건을 다 넘을 때까지요.", "Back to 03 and capture again, until every gate passes.")}</p>
+            <p>{L("다시 03번부터 찍어요. 아래 기준을 다 넘을 때까지요.", "Then it shoots again from 03, until every check below passes.")}</p>
           </motion.li>
         </ol>
       </div>
@@ -267,11 +269,11 @@ function SignalsSection() {
     <Signals aria-labelledby="signals-title">
       <div className="wrap">
         <motion.div className="sig-head" {...rise}>
-          <h2 id="signals-title">{L("숫자 두 개로 판단해요.", "Two numbers decide.")}</h2>
+          <h2 id="signals-title">{L("다른 곳은 숫자로 나와요.", "Every difference comes back as a number.")}</h2>
           <p>
             {L(
-              "픽셀 비교는 어디가 얼마나 다른지 찾고, 구조 검증은 정확히 무엇이 틀렸는지 알려 줘요. 95~97%에서 멈출 때 히트맵만 보고 짐작하지 않아도 돼요.",
-              "The pixel diff finds where and how much. The structural check names exactly what is wrong. When the loop stalls at 95–97%, nobody has to guess from a heatmap.",
+              "겹쳐 보기는 어디가 얼마나 다른지 찾아요. 글자 재기는 정확히 뭐가 틀렸는지 알려 줘요. 그래서 97%에서 막혀도 어디를 고칠지 바로 알아요.",
+              "The overlay finds where and how much. The text check names exactly what is wrong. So when it gets stuck at 97%, it still knows what to fix.",
             )}
           </p>
         </motion.div>
@@ -291,15 +293,15 @@ function SignalsSection() {
             </div>
             <p className="sig-note">
               {L(
-                "예시 포트폴리오의 9번째 비교예요. 전체는 99.5%지만 오른쪽 아래가 97.2%라서 아직 끝난 게 아니에요.",
-                "Run 9 on the sample portfolio. Overall is 99.5%, but the bottom right is 97.2%, so it is not done yet.",
+                "예시 포트폴리오 9번째 비교예요. 전체는 99.5%인데 오른쪽 아래 칸이 97.2%라서 아직 안 끝났어요.",
+                "Run 9 on the sample portfolio. 99.5% overall, but the bottom-right square is at 97.2%, so it isn't done.",
               )}
             </p>
           </motion.article>
           <motion.article className="sig" {...item(1)}>
             <header>
               <code>verify.ts</code>
-              <span>{L("정확히 무엇이", "Exactly what")}</span>
+              <span>{L("정확히 뭐가", "Exactly what")}</span>
             </header>
             <pre className="term">
               <span className="t-dim">$ npx tsx verify.ts designs/figma-data.json</span>
@@ -313,7 +315,7 @@ function SignalsSection() {
                 color: expected #ffffff / <em>actual #000000</em>
               </span>
             </pre>
-            <ul className="props" aria-label={L("글자마다 재는 값", "Measured per text node")}>
+            <ul className="props" aria-label={L("글자마다 재는 값", "Measured for each piece of text")}>
               {props.map((p) => (
                 <li key={p} className="mono">
                   {p}
@@ -321,7 +323,7 @@ function SignalsSection() {
               ))}
             </ul>
             <p className="sig-note">
-              {L("글자 상자 두 개가 30% 넘게 겹쳐도 바로 실패로 봐요.", "Two text boxes overlapping by more than 30% fail the check too.")}
+              {L("글자끼리 30% 넘게 겹쳐도 틀린 걸로 봐요.", "Two pieces of text overlapping by more than 30% count as wrong too.")}
             </p>
           </motion.article>
         </div>
@@ -333,25 +335,25 @@ function SignalsSection() {
 function GatesSection() {
   const L = useL();
   const gates = [
-    L("figma-data.json을 뽑았고 바뀌지 않아요", "figma-data.json extracted and stable"),
-    L("Figma 노드 → 컴포넌트 → 파일 → 선택자 대응표를 적었어요", "Implementation map written (Figma node → component → file → selector)"),
-    L("전체 일치율 99% 이상", "overall_match ≥ 99%"),
-    L("아홉 구역 모두 99% 이상", "Every one of the nine regions ≥ 99%"),
-    L("verify.ts 불일치 0개", "verify.ts mismatches = 0"),
-    L("틀린 글자, 이미지, 색, 글꼴, 이동 0개", "Critical mismatches = 0 (wrong text, asset, colour, font, navigation)"),
-    L("디자인에 있는 상호작용을 확인했어요", "Interactions checked, if the design defines them"),
-    L("마지막 스크린샷과 보고서를 남겼어요", "Final screenshot and report produced"),
+    L("시안 값 파일을 받아 왔어요", "The design values are saved to a file"),
+    L("Figma의 어느 부분이 어느 코드인지 표로 적었어요", "There's a table of which Figma part lives in which file"),
+    L("전체가 99% 넘게 맞아요", "Over 99% matches overall"),
+    L("아홉 칸 모두 99% 넘게 맞아요", "Each of the nine squares is over 99%"),
+    L("글자 재기에서 틀린 게 0개예요", "The text check finds nothing wrong"),
+    L("틀린 글자, 이미지, 색, 글꼴, 링크가 없어요", "No wrong text, images, colours, fonts or links"),
+    L("시안에 동작이 있으면 직접 눌러 봤어요", "Any interactions in the design have been tried"),
+    L("마지막 스크린샷과 결과를 남겼어요", "A final screenshot and report are saved"),
   ];
   return (
     <Gates id="gates" aria-labelledby="gates-title">
       <div className="wrap gates-grid">
         <motion.div className="gates-head" {...rise}>
-          <p className="kicker mono">{L("완료 조건", "Completion gates")}</p>
-          <h2 id="gates-title">{L("다 넘어야 끝나요.", "Done means every gate.")}</h2>
+          <p className="kicker">{L("끝나는 기준", "When it stops")}</p>
+          <h2 id="gates-title">{L("다 맞아야 끝나요.", "It stops when everything matches.")}</h2>
           <p>
             {L(
-              "하나라도 못 넘으면 에이전트는 멈추지 않고 고친 뒤 다시 돌려요. “이 정도면 됐다”를 스스로 정하지 않아요.",
-              "If any gate fails, the agent does not stop. It fixes and runs again. It never decides “good enough” on its own.",
+              "하나라도 안 맞으면 고치고 다시 찍어요. “이 정도면 됐다”고 혼자 정하지 않아요.",
+              "If one check fails, it fixes and shoots again. It never decides “close enough” on its own.",
             )}
           </p>
         </motion.div>
@@ -368,11 +370,11 @@ function GatesSection() {
           ))}
         </ul>
         <motion.div className="stop" {...rise}>
-          <h3>{L("그래도 안 될 때", "When it stalls")}</h3>
+          <h3>{L("그래도 안 맞을 때", "When it gets stuck")}</h3>
           <p>
             {L(
-              "세 번 연속 점수가 그대로면 figma-data.json에서 고칠 목록을 처음부터 다시 뽑아요. 또 세 번 그대로면 숫자를 붙여 사람에게 넘겨요. 몰래 끝없이 돌지 않아요.",
-              "Three runs with no gain: it rebuilds the fix list from figma-data.json. Three more: it hands over with the numbers. No silent endless looping.",
+              "세 번 연속 점수가 그대로면 시안 값 파일에서 고칠 목록을 새로 뽑아요. 또 세 번 그대로면 숫자를 붙여서 사람에게 넘겨요. 몰래 계속 돌지 않아요.",
+              "Three tries with no gain and it rebuilds its fix list from the design file. Three more and it hands over to you, with the numbers. It doesn't quietly keep going.",
             )}
           </p>
         </motion.div>
@@ -385,26 +387,26 @@ function DetailsSection() {
   const L = useL();
   const items: { title: string; body: string; code: string }[] = [
     {
-      title: L("스택은 내가 정해요", "Your stack, your folders"),
+      title: L("쓰는 스택 그대로 만들어요", "Your stack, your folders"),
       body: L(
-        "React와 Tailwind, Vue, 그냥 HTML, Next.js, 쓰던 프로젝트. 말한 대로 만들고, 기존 폴더 구조를 무시하고 새 폴더를 만들지 않아요.",
-        "React and Tailwind, Vue, plain HTML, Next.js or the project you already have. It builds what you ask, and never makes a new folder against your layout.",
+        "React, Vue, 그냥 HTML, Next.js, 쓰던 프로젝트 다 돼요. 쓰던 폴더 구조를 무시하고 새 폴더를 만들지 않아요.",
+        "React, Vue, plain HTML, Next.js or what you already have. It won't make a new folder that ignores your layout.",
       ),
       code: "React + Tailwind · Vue · vanilla",
     },
     {
-      title: L("화면 하나도, 페이지 전체도", "One screen or the whole page"),
+      title: L("화면 하나도, 파일 전체도 돼요", "One screen or the whole file"),
       body: L(
-        "프레임 하나를 줘도, 문서 전체를 줘도 같아요. --node-id를 빼면 파일의 모든 프레임을 검사해요.",
-        "Give it one frame or the whole document. Leave out --node-id and the check walks every frame in the file.",
+        "프레임 하나만 줘도 되고 파일 전체를 줘도 돼요. --node-id를 빼면 모든 프레임을 검사해요.",
+        "Give it one frame or the whole file. Leave out --node-id and it checks every frame.",
       ),
       code: "--node-id 184:7833",
     },
     {
-      title: L("크기가 같아서 숨는 문제", "The same-size trap"),
+      title: L("폰 화면도 따로 봐요", "Phone widths too"),
       body: L(
-        "디자인과 화면 크기가 다르면 늘려 맞추지 않고 비교를 실패시켜요. 렌더 폭이 다르면 경고하고, 폰 폭에서 따로 겹침을 검사할 수 있어요.",
-        "If the design and the capture differ in size, the compare fails instead of resizing. A different render width prints a warning, and you can check overlap again at phone width.",
+        "시안과 스크린샷 크기가 다르면 늘려서 맞추지 않고 틀린 걸로 봐요. 폰 폭에서 글자가 겹치는지도 따로 검사할 수 있어요.",
+        "If the screenshot and the design differ in size, it fails instead of stretching one to fit. You can also check for overlapping text at phone width.",
       ),
       code: "--viewport-width 390",
     },
@@ -434,8 +436,8 @@ function InstallSection() {
       <div className="wrap">
         <motion.div className="sheet" {...rise}>
           <div className="ins-head">
-            <p className="kicker mono">{L("설치", "Install")}</p>
-            <h2 id="install-title">{L("명령어 하나면 돼요.", "One command.")}</h2>
+            <p className="kicker">{L("설치", "Install")}</p>
+            <h2 id="install-title">{L("명령어 한 줄이면 설치돼요.", "One line to install.")}</h2>
           </div>
           <ol className="ins-steps">
             <li>
@@ -443,8 +445,8 @@ function InstallSection() {
               <div>
                 <p>
                   {L(
-                    "Claude Code, Codex, pi를 찾아 각각 스킬을 넣고, 스크립트는 ~/.mimikyu/scripts/에 둬요. 다시 실행하면 업데이트돼요.",
-                    "It finds Claude Code, Codex and pi, installs the skill into each, and puts the scripts in ~/.mimikyu/scripts/. Run it again to update.",
+                    "터미널에 붙여 넣으면 Claude Code, Codex, pi를 찾아서 각각 넣어 줘요. 다시 실행하면 최신으로 바뀌어요.",
+                    "Paste it in a terminal. It finds Claude Code, Codex and pi and adds the skill to each. Run it again to update.",
                   )}
                 </p>
                 <CopyLine text={INSTALL} label={L("설치 명령어", "Install command")} />
@@ -455,8 +457,8 @@ function InstallSection() {
               <div>
                 <p>
                   {L(
-                    "프로젝트 루트의 .mcp.json에 Figma 토큰을 넣어요. .mcp.example.json을 복사해서 쓰면 돼요.",
-                    "Put your Figma token in .mcp.json at the project root. Copy .mcp.example.json to start.",
+                    "프로젝트 폴더의 .mcp.json에 Figma 토큰을 넣어요. .mcp.example.json을 복사해서 쓰면 돼요.",
+                    "Put your Figma token in .mcp.json in your project. Start from .mcp.example.json.",
                   )}
                 </p>
               </div>
@@ -470,14 +472,14 @@ function InstallSection() {
             </li>
           </ol>
           <div className="reqs">
-            <p>{L("필요한 것", "Needs")}</p>
+            <p>{L("필요한 것", "You need")}</p>
             <ul>
               {reqs.map((r) => (
                 <li key={r}>{r}</li>
               ))}
             </ul>
             <p className="reqs-note">
-              {L("없는 건 스킬이 처음 돌 때 설치해요. MIT 라이선스예요.", "The skill installs what is missing on its first run. MIT licensed.")}
+              {L("없는 건 처음 실행할 때 알아서 깔아요. 무료이고 MIT 라이선스예요.", "Anything missing gets installed on the first run. Free and MIT licensed.")}
             </p>
           </div>
           <div className="ins-end">
@@ -527,30 +529,18 @@ const Copy = styled.div`
 const Hero = styled.section`
   position: relative;
   padding: clamp(56px, 8vw, 104px) 0 clamp(72px, 9vw, 120px);
-  isolation: isolate;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 30% 0;
-    z-index: -1;
-    background:
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px;
-    -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
-    mask-image: linear-gradient(180deg, #000 40%, transparent);
-  }
 
   .kicker { font-size: 13px; color: var(--ink-3); letter-spacing: 0.01em; }
   .hero-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "k k" "h h" "s s";
+    grid-template-areas: "h h" "s s";
     row-gap: 22px;
   }
   .kicker { grid-area: k; }
   h1 {
     grid-area: h;
-    font: 700 clamp(56px, 8.4vw, 120px)/1 var(--display);
+    font: 700 clamp(44px, 7.4vw, 104px)/1.04 var(--display);
     letter-spacing: -0.045em;
   }
   &:is([data-lang="ko"] *) h1 { line-height: 1.08; letter-spacing: -0.05em; }
@@ -568,9 +558,10 @@ const Hero = styled.section`
   .hero-side .actions { grid-column: 2; grid-row: 1; justify-content: flex-end; }
   .hero-side .works { grid-column: 2; grid-row: 2; text-align: right; }
   .hero-side .lede { grid-row: 1 / span 2; }
-  .lede { font-size: 17.5px; line-height: 1.6; color: var(--ink-2); max-width: 470px; }
+  .lede { display: grid; gap: 10px; font-size: 17.5px; line-height: 1.6; color: var(--ink-2); }
+  .lede-what { color: var(--ink); font-weight: 600; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .works { font-size: 12.5px; color: var(--ink-3); }
+  .works { font-size: 13.5px; color: var(--ink-3); }
   .hero-stage { margin-top: clamp(48px, 6vw, 76px); }
   .stage-note { margin-top: 14px; font-size: 13px; color: var(--ink-3); }
 

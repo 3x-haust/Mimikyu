@@ -51,7 +51,7 @@ export function Stage() {
   const passed = phase === 2;
 
   return (
-    <Frame data-shot="" data-phase={phase} aria-label={L("디자인과 결과를 겹쳐 재는 그림", "Illustration: the design and the build, overlaid and measured")} role="img">
+    <Frame data-shot="" data-phase={phase} aria-label={L("시안과 만든 화면을 겹쳐 재는 그림", "The design and the built page, laid over each other and measured")} role="img">
       <div className="ruler ruler-x" aria-hidden="true" />
       <div className="ruler ruler-y" aria-hidden="true" />
       <span className="crop c1" />
@@ -65,7 +65,7 @@ export function Stage() {
         </span>
         <span>
           <i className="sw sw-build" />
-          {L("만든 화면", "Build")}
+          {L("만든 화면", "Your page")}
         </span>
       </div>
 
