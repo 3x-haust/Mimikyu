@@ -1,0 +1,71 @@
+{
+  "id": "mimikyu",
+  "name": "Mimikyu",
+  "mount": "/mimikyu",
+  "order": 60,
+  "color": {
+    "light": "#ffffff",
+    "dark": "#0a0a0b"
+  },
+  "icon": {
+    "svg": "icon.svg",
+    "png32": "icon-32.png",
+    "touch": "icon-180.png"
+  },
+  "card": {
+    "line": [
+      "AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요.",
+      "Stop your AI from redesigning the Figma."
+    ],
+    "rest": [
+      "Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요. 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요.",
+      "An agent skill that builds your Figma design as it is instead of redesigning it, then screenshots the page and keeps fixing until over 99% matches."
+    ],
+    "status": [
+      "에이전트 스킬 · 무료",
+      "Agent skill · Free"
+    ],
+    "shot": {
+      "light": "card-light.webp",
+      "dark": "card-dark.webp",
+      "width": 1080,
+      "height": 700
+    },
+    "stage": {
+      "light": "radial-gradient(90% 120% at 100% 0%, #f7efc6 0%, transparent 55%), radial-gradient(80% 100% at 0% 100%, #f8d6e2 0%, transparent 60%), linear-gradient(140deg, #fbebf1, #f7f1e7 55%, #f8f3dc)",
+      "dark": "radial-gradient(90% 120% at 100% 0%, rgb(245 222 120 / 0.26) 0%, transparent 55%), radial-gradient(80% 100% at 0% 100%, rgb(255 120 160 / 0.3) 0%, transparent 60%), linear-gradient(140deg, #26141c, #1e171b 55%, #242010)"
+    }
+  },
+  "pages": [
+    {
+      "path": "",
+      "title": [
+        "Mimikyu: AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요",
+        "Mimikyu: stop your AI from redesigning the Figma"
+      ],
+      "description": [
+        "Mimikyu는 Figma 시안을 새로 디자인하지 않고 그대로 웹 코드로 옮기는 에이전트 스킬이에요. 만든 화면을 찍어 시안 위에 겹쳐 보고, 99% 넘게 맞을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
+        "Mimikyu is an agent skill that builds your Figma design as it is, instead of redesigning it. It screenshots the page, lays it over the design and keeps fixing until more than 99% matches. Works in Claude Code, Codex and pi."
+      ],
+      "image": "og/home.png",
+      "imageAlt": [
+        "Mimikyu: AI가 시안을 멋대로 바꾸는 거, 이제 안 봐도 돼요.",
+        "Mimikyu: Stop your AI from redesigning the Figma."
+      ],
+      "schema": {
+        "@type": "SoftwareApplication",
+        "name": "Mimikyu",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows",
+        "softwareVersion": "0.2.0",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "license": "https://opensource.org/license/mit",
+        "codeRepository": "https://github.com/3x-haust/Mimikyu"
+      }
+    }
+  ]
+}
