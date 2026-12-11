@@ -15,7 +15,7 @@ The Mimikyu page at https://axolotl.zip/mimikyu. It is not a site of its own: th
 Keep `Mimikyu` and `axolotl` side by side (`~/Personal/Mimikyu`, `~/Personal/axolotl`). `npm run dev` in axolotl links this folder, so edits show up live at http://localhost:4180/mimikyu.
 
 - `node site/scripts/share-images.mjs`: redraws `public/og/home.png` and `home-en.png`, the PNG icons and the card shots. The card shots come from the running dev server (`SITE_URL`, default http://localhost:4180).
-- `site/scripts/head-font.sh`: the headline face is IBM Plex Sans KR (OFL, `public/fonts/OFL.txt`), subset to the glyphs in `scripts/head-glyphs.txt` and renamed "Mimikyu Head". Add new headline text to that file and rerun it.
 - `node site/scripts/measure-hero.mjs`: the hero (`src/Studio.tsx`) shows a sample checkout design next to a drifted build for three runs. This script screenshots both boards at 390x844 for each run and scores them with `scripts/compare.py`; the match and region numbers in `Studio.tsx` are its output (`LANG_CODE=ko|en`, `PYTHON` with Pillow). The off-value list is computed from the drift itself with `verify.ts`'s tolerances. Rerun it when the sample or the drift changes.
+- Headline face: IBM Plex Sans KR, renamed "Mimikyu Head" (OFL, `public/fonts/OFL.txt`). `bash site/scripts/font.sh` (settings in `site/scripts/font.env`) rebuilds it with every character used in `src/` and `project.json`. Rerun it after changing copy.
 
 A push to `main` that touches `site/` runs `.github/workflows/site.yml`. It writes this commit into axolotl's `projects.json`, and that commit deploys axolotl.zip.
