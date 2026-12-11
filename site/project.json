@@ -1,0 +1,71 @@
+{
+  "id": "mimikyu",
+  "name": "Mimikyu",
+  "mount": "/mimikyu",
+  "order": 60,
+  "color": {
+    "light": "#f5f4ef",
+    "dark": "#0d0e10"
+  },
+  "icon": {
+    "svg": "icon.svg",
+    "png32": "icon-32.png",
+    "touch": "icon-180.png"
+  },
+  "card": {
+    "line": [
+      "Figma 디자인을 재 가며 똑같이 옮겨요.",
+      "Copies a Figma design into code, measured."
+    ],
+    "rest": [
+      "스크린샷을 찍어 픽셀과 좌표를 재고, 99%를 넘을 때까지 고치는 에이전트 스킬이에요.",
+      "An agent skill that screenshots the page, measures pixels and positions, and fixes until it is over 99%."
+    ],
+    "status": [
+      "에이전트 스킬",
+      "Agent skill"
+    ],
+    "shot": {
+      "light": "card-light.webp",
+      "dark": "card-dark.webp",
+      "width": 1080,
+      "height": 700
+    },
+    "stage": {
+      "light": "linear-gradient(rgb(18 19 22 / 0.045) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgb(18 19 22 / 0.045) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(70% 90% at 100% 100%, rgb(230 46 92 / 0.1) 0%, transparent 60%), linear-gradient(160deg, #f8f7f3, #ecebe4)",
+      "dark": "linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(70% 90% at 100% 100%, rgb(255 92 130 / 0.14) 0%, transparent 60%), linear-gradient(160deg, #1a1b1e, #0f1012)"
+    }
+  },
+  "pages": [
+    {
+      "path": "",
+      "title": [
+        "Mimikyu: Figma 디자인을 똑같이 옮기는 에이전트 스킬",
+        "Mimikyu: an agent skill that copies Figma designs exactly"
+      ],
+      "description": [
+        "Figma 디자인을 웹 코드로 옮기고, 스크린샷을 찍어 픽셀과 좌표를 재요. 99%를 넘을 때까지 고쳐요. Claude Code, Codex, pi에서 써요.",
+        "Turns a Figma design into web code, screenshots it, and measures pixels and positions. It keeps fixing until the match is over 99%. Works in Claude Code, Codex and pi."
+      ],
+      "image": "og/home.png",
+      "imageAlt": [
+        "Mimikyu: 비슷하게 말고, 똑같이.",
+        "Mimikyu: not close. Exact."
+      ],
+      "schema": {
+        "@type": "SoftwareApplication",
+        "name": "Mimikyu",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows",
+        "softwareVersion": "0.2.0",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "license": "https://opensource.org/license/mit",
+        "codeRepository": "https://github.com/3x-haust/Mimikyu"
+      }
+    }
+  ]
+}
