@@ -8,10 +8,10 @@ const { chromium } = createRequire(resolve(site, "../../axolotl/package.json"))(
 const url = process.env.SITE_URL || "http://localhost:4180";
 
 const font = `-apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif`;
-const mono = `ui-monospace, "SF Mono", Menlo, monospace`;
+const mono = `ui-monospace, 'SF Mono', Menlo, monospace`;
 const base = `*{margin:0;box-sizing:border-box}html,body{width:100%;height:100%}body{font-family:${font};-webkit-font-smoothing:antialiased}`;
 const symbol = (ink, miss, size) =>
-  `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><rect x="9" y="9" width="17" height="17" rx="4.5" fill="none" stroke="${miss}" stroke-width="2"/><rect x="5" y="5" width="17" height="17" rx="4.5" fill="${ink}"/></svg>`;
+  `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><rect x="9" y="9" width="17" height="17" rx="1.5" fill="none" stroke="${miss}" stroke-width="2"/><rect x="5" y="5" width="17" height="17" rx="1.5" fill="${ink}"/></svg>`;
 
 const jobs = [
   ["public/icon-32.png", 32, 32, `<body style="display:grid;place-items:center">${symbol("#121316", "#e62e5c", 30)}</body>`],
@@ -20,15 +20,16 @@ const jobs = [
     "public/og/home.png",
     1200,
     630,
-    `<body style="background:#f5f4ef;padding:68px 76px;display:flex;flex-direction:column;justify-content:space-between;color:#121316">
-      <div style="display:flex;align-items:center;gap:14px">${symbol("#121316", "#e62e5c", 46)}<b style="font-size:34px;letter-spacing:-0.02em">Mimikyu</b></div>
-      <div>
-        <p style="font-size:84px;font-weight:700;letter-spacing:-0.045em;line-height:1.14">시안이랑 2px 다른 거,<br><span style="position:relative;display:inline-block">이제 안 찾아도 돼요.<span style="position:absolute;inset:-2px -8px 2px -4px;border:3px solid #e62e5c;border-radius:12px;transform:translate(9px,6px)"></span></span></p>
-        <p style="margin-top:26px;font-size:26px;color:#585a61">Figma 시안을 웹 코드로 옮기는 에이전트 스킬이에요.</p>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font:500 22px ${mono};color:#585a61">
-        <span>CTA x: expected 436.5 / <span style="color:#e62e5c">actual 373.0</span></span>
-        <span>Claude Code · Codex · pi</span>
+    `<body style="background:#fff;color:#0b0b0c;font-family:${mono};position:relative;overflow:hidden">
+      <div style="position:absolute;left:0;right:0;top:0;height:26px;border-bottom:1px solid rgb(0 0 0 / .24);background:repeating-linear-gradient(90deg, rgb(0 0 0 / .24) 0 1px, transparent 1px 100px) 0 0/100% 100% no-repeat, repeating-linear-gradient(90deg, rgb(0 0 0 / .24) 0 1px, transparent 1px 50px) 0 100%/100% 10px no-repeat, repeating-linear-gradient(90deg, rgb(0 0 0 / .1) 0 1px, transparent 1px 10px) 0 100%/100% 6px no-repeat"></div>
+      <div style="position:absolute;left:0;top:0;bottom:0;width:26px;border-right:1px solid rgb(0 0 0 / .24);background:repeating-linear-gradient(180deg, rgb(0 0 0 / .24) 0 1px, transparent 1px 100px) 0 0/100% 100% no-repeat, repeating-linear-gradient(180deg, rgb(0 0 0 / .24) 0 1px, transparent 1px 50px) 100% 0/10px 100% no-repeat, repeating-linear-gradient(180deg, rgb(0 0 0 / .1) 0 1px, transparent 1px 10px) 100% 0/6px 100% no-repeat;background-color:#fff"></div>
+      <div style="position:absolute;left:84px;right:72px;top:76px;bottom:64px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;letter-spacing:.02em">${symbol("#0b0b0c", "#e8336a", 36)}MIMIKYU<span style="margin-left:auto;font-weight:500;font-size:18px;color:#9c9ca1;letter-spacing:0">Claude Code · Codex · pi</span></div>
+        <p style="font-size:70px;font-weight:700;letter-spacing:-0.045em;word-spacing:-0.28em;line-height:1.16">시안이랑 <span style="color:#e8336a;position:relative;display:inline-block">2px<span style="position:absolute;left:4px;right:4px;bottom:-2px;height:10px;border:3px solid #e8336a;border-top:0"></span></span> 다른 거,<br>이제 안 찾아도 돼요.</p>
+        <div style="display:flex;gap:28px;font-size:20px;color:#5c5c61;border-top:1px solid rgb(0 0 0 / .24);padding-top:18px">
+          <span>CTA x: expected 436.5 / <span style="color:#e8336a">actual 373.0</span></span>
+          <span style="margin-left:auto">overall_match <b style="color:#11904d">99.5%</b></span>
+        </div>
       </div>
     </body>`,
   ],
@@ -50,14 +51,13 @@ for (const scheme of ["light", "dark"]) {
     localStorage.setItem("axolotl-consent", JSON.stringify({ state: { choice: "denied" }, version: 0 }));
   }, scheme);
   const page = await ctx.newPage();
-  await page.goto(`${url}/mimikyu?phase=0`, { waitUntil: "networkidle" });
+  await page.goto(`${url}/mimikyu?p=0.42`, { waitUntil: "networkidle" });
   const frame = page.locator("[data-shot]");
   await frame.evaluate((el) => {
     el.style.width = "1080px";
     el.style.height = "700px";
     el.style.aspectRatio = "auto";
-    el.style.borderRadius = "0";
-    el.style.boxShadow = "none";
+        el.style.boxShadow = "none";
   });
   await page.waitForTimeout(1200);
   const png = join(site, `card-${scheme}.png`);

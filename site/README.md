@@ -16,6 +16,6 @@ Keep `Mimikyu` and `axolotl` side by side (`~/Personal/Mimikyu`, `~/Personal/axo
 
 - `node site/scripts/share-images.mjs`: redraws `public/og/home.png`, the PNG icons and the card shots. The card shots come from the running dev server (`SITE_URL`, default http://localhost:4180).
 
-The numbers on the page come from `example/portfolio/diffs/` (the hero's v1, v2, v9 overall match and run 9's region scores). Change them only if those files change.
+The numbers on the page come from `example/portfolio/diffs/` (the hero's v1, v2, v9 overall match and run 9's region scores). Change them only if those files change. The hero slider (`src/Compare.tsx`) only ever shows those three recorded scores; `?p=0..1` pins the handle for screenshots.
 
 A push to `main` that touches `site/` runs `.github/workflows/site.yml`. It writes this commit into axolotl's `projects.json`, and that commit deploys axolotl.zip.

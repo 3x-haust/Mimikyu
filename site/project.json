@@ -4,8 +4,8 @@
   "mount": "/mimikyu",
   "order": 60,
   "color": {
-    "light": "#f5f4ef",
-    "dark": "#0d0e10"
+    "light": "#ffffff",
+    "dark": "#0a0a0b"
   },
   "icon": {
     "svg": "icon.svg",
