@@ -120,6 +120,12 @@ const Root = styled.div`
     .hide-sm { display: none; }
     .top-in, .wrap { padding: 0 16px; }
     .top-in { height: 56px; }
+    .brand { min-height: 44px; align-items: center; }
+    .nav-x:not(.hide-sm) { display: inline-flex; align-items: center; min-height: 44px; }
+    .btn { position: relative; }
+    .btn::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
+    .foot-brand { position: relative; }
+    .foot-brand::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
