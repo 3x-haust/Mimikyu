@@ -223,7 +223,8 @@ const HeroSec = styled.section`
     .ask { gap: 10px; padding: 11px 16px 11px 13px; font-size: 18px; }
     .pr { font-size: 17px; }
     .reply { font-size: 38px; line-height: 1.25; }
-    .tag { top: calc(100% + 1px); bottom: auto; border-radius: 0 4px 4px 4px; font-size: 10.5px; gap: 5px; padding: 4px 6px 3px; }
+    .tag { top: calc(100% + 1px); bottom: auto; border-radius: 0 4px 4px 4px; font-size: 12px; gap: 5px; padding: 4px 6px 3px; }
+    [data-lang="en"] & .tag { left: auto; right: -1px; border-radius: 4px 0 4px 4px; }
     .t-exp { display: none; }
     .t-act::before { margin-right: 5px; }
     .lead { margin-top: 44px; font-size: 16px; }
@@ -271,4 +272,10 @@ const Cmd = styled.div`
   button:hover { opacity: 0.88; }
   &.plain { padding-right: 16px; }
   &.plain code { color: var(--ink-2); }
+
+  @media (max-width: 640px) {
+    code { padding-right: 24px; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+    button { position: relative; }
+    button::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  }
 `;

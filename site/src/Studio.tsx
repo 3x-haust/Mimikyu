@@ -368,9 +368,11 @@ const Window = styled.div`
   @media (max-width: 640px) {
     --bw: min(272px, calc(100vw - 104px));
     border-radius: 12px;
-    .bar { padding: 0 8px 0 12px; }
+    overflow: clip;
+    .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; padding: 0 8px 0 12px; background: var(--panel); }
     .c-meta, .c-name { display: none; }
-    .seg button { padding: 0 9px; }
+    .seg button { position: relative; min-width: 44px; padding: 0 9px; }
+    .seg button::after { content: ""; position: absolute; left: 0; right: 0; top: -9px; bottom: -9px; }
     .canvas { flex-direction: column; align-items: center; gap: 14px; padding: 14px 12px 22px; }
     .views { display: flex; }
     .board-wrap { display: none; }
@@ -382,7 +384,8 @@ const Window = styled.div`
     .big { font-size: 34px; }
     .big span { font-size: 18px; }
     .state { font-size: 12.5px; }
-    .grid9 li { height: 26px; font-size: 10.5px; }
+    .inspect h3 .mono { font-size: 12px; }
+    .m-val { font-size: 12.5px; }
     .misses { grid-column: auto; }
     .inspect { grid-template-columns: 1fr; }
     .misses li:nth-child(n + 4):not(.narrow) { display: none; }
