@@ -17,7 +17,6 @@ export function Symbol({ className }: { className?: string }) {
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
       <rect x="9" y="9" width="17" height="17" rx="1.5" fill="none" stroke="var(--miss)" strokeWidth="2" />
       <rect x="5" y="5" width="17" height="17" rx="1.5" fill="currentColor" />
-      <path d="M16 1.5v4M16 26.5v4M1.5 16h4M26.5 16h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.45" />
     </svg>
   );
 }
