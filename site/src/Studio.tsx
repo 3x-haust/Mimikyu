@@ -345,7 +345,7 @@ const Window = styled.div`
   .misses li { display: grid; gap: 3px; padding: 8px 0; border-top: 1px solid var(--line); }
   .misses li:first-child { border-top: 0; padding-top: 0; }
   .m-text { font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m-val { display: flex; gap: 8px; font-size: 11.5px; color: var(--ink-3); }
+  .m-val { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; color: var(--ink-2); }
   .m-exp { color: var(--ink-2); }
   .m-exp::after { content: "→"; margin-left: 8px; color: var(--ink-3); font-family: var(--sans); }
   .m-act { color: var(--miss); }

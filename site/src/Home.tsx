@@ -27,20 +27,12 @@ function Hero() {
       <div className="wrap">
         <motion.h1 id="hero-title" {...enter(0)}>
           <span className="ask">
-            <span className="pr" aria-hidden="true">
-              ›
-            </span>
-            <span className="said">
-              <span className="sr">“</span>
-              {L("이거랑 똑같이 만들어.", "Make it exactly like this.")}
-              <span className="sr">” </span>
-            </span>
-            <span className="caret" aria-hidden="true" />
+            {L("“이거랑 똑같이 만들어.”", "“Make it exactly like this.”")}
           </span>
           <span className="reply">
             {L(
               <>
-                그래도 AI는 <Off word="폰트를" /> 바꿉니다.
+                그래도 AI는 <Off word="폰트를" /> 바꿔요.
               </>,
               <>
                 Your AI still changes the <Off word="font" />.
@@ -50,8 +42,8 @@ function Hero() {
         </motion.h1>
         <motion.p className="lead" {...enter(1)}>
           {L(
-            "Mimikyu는 에이전트 스킬이에요. AI가 Figma 시안을 새로 디자인하지 않고 그대로 옮기게 해요. 다 만들면 화면을 찍어서 시안이랑 재 보고, 다른 데가 없을 때까지 고쳐요.",
-            "Mimikyu is an agent skill. It makes your AI build the Figma design as drawn instead of redesigning it, then measures the result against the design and keeps fixing until nothing is off.",
+            "Mimikyu는 AI가 만든 화면을 Figma 시안과 겹쳐 봐요. 글꼴이나 간격이 다르면 AI가 고치고 다시 확인해요.",
+            "Mimikyu compares the screen your AI built with the Figma design. If the font or spacing is off, your AI fixes it and checks again.",
           )}
         </motion.p>
         <motion.div className="row" {...enter(2)}>
@@ -177,21 +169,14 @@ function Install() {
 }
 
 const HeroSec = styled.section`
-  padding: 112px 0 104px;
-
-  h1 { display: grid; justify-items: start; gap: 44px; color: var(--ink); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .ask {
-    display: inline-flex; align-items: center; gap: 12px;
-    max-width: 100%; padding: 13px 20px 13px 16px;
-    border-radius: 12px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line-2);
-    font: 400 22px/1.35 var(--display); letter-spacing: 0;
-  }
-  .pr { font: 400 20px/1 var(--mono); color: var(--ink-3); }
-  .caret { width: 2px; height: 1.15em; margin-left: -8px; background: var(--ink-2); animation: mk-blink 1s steps(1) 3 both; }
-  @keyframes mk-blink { 50% { opacity: 0; } }
-  .reply { display: block; max-width: 13em; font: 500 64px/1.22 var(--display); letter-spacing: -0.012em; }
-  [data-lang="en"] & .reply { max-width: 14em; letter-spacing: -0.018em; }
+  padding: 56px 0 72px;
+  h1 { display: grid; justify-items: start; gap: 38px; color: var(--ink); }
+  .ask { font: 400 22px/1.4 var(--display); color: var(--ink-2); }
+  .reply { font: 500 clamp(40px, 5.2vw, 72px)/1.26 var(--display); letter-spacing: -.03em; }
+  [data-lang="en"] & .reply { font-size: clamp(37px, 4.7vw, 66px); }
+  .off::before, .off::after { content: ""; position: absolute; width: 7px; height: 7px; border: 1px solid var(--miss); background: var(--panel); bottom: -4px; }
+  .off::before { left: -4px; }
+  .off::after { right: -4px; }
   .off {
     position: relative; display: inline-block;
     padding: 0 0.06em; margin: 0 -0.02em;
@@ -207,30 +192,34 @@ const HeroSec = styled.section`
   }
   .t-exp { opacity: 0.8; }
   .t-act::before { content: "→"; margin-right: 7px; opacity: 0.75; }
-  .lead { max-width: 34em; margin-top: 28px; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
-  .row { display: flex; align-items: center; gap: 10px; margin-top: 36px; }
-  .meta { margin-left: 14px; font-size: 13.5px; color: var(--ink-2); }
-  .stage { margin-top: 72px; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px 40px; }
+  h1, .stage { grid-column: 1 / -1; }
+  .lead { max-width: 35em; align-self: center; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .meta { font-size: 13px; color: var(--ink-2); max-width: 13em; }
+  .stage { margin-top: 12px; min-width: 0; }
   .note { margin-top: 16px; font-size: 13px; color: var(--ink-3); }
 
   @media (max-width: 960px) {
-    padding: 80px 0 80px;
-    .reply { font-size: 50px; }
+    padding: 46px 0 60px;
+    .wrap { display: block; }
+    .lead, .row { margin-top: 24px; }
+    .stage { margin-top: 32px; }
   }
   @media (max-width: 640px) {
     padding: 48px 0 64px;
-    h1 { gap: 40px; }
-    .ask { gap: 10px; padding: 11px 16px 11px 13px; font-size: 18px; }
-    .pr { font-size: 17px; }
-    .reply { font-size: 38px; line-height: 1.25; }
+    h1 { gap: 14px; }
+    .ask { font-size: 17px; }
+    .reply, [data-lang="en"] & .reply { font-size: clamp(23px, 7.8vw, 39px); line-height: 1.35; }
+    .off::before, .off::after { top: -4px; bottom: auto; }
     .tag { top: calc(100% + 1px); bottom: auto; border-radius: 0 4px 4px 4px; font-size: 12px; gap: 5px; padding: 4px 6px 3px; }
     [data-lang="en"] & .tag { left: auto; right: -1px; border-radius: 4px 0 4px 4px; }
     .t-exp { display: none; }
     .t-act::before { margin-right: 5px; }
     .lead { margin-top: 44px; font-size: 16px; }
     .row { flex-wrap: wrap; margin-top: 28px; }
-    .meta { flex-basis: 100%; margin: 6px 0 0; }
-    .stage { margin-top: 44px; margin-left: -4px; margin-right: -4px; }
+    .meta { max-width: none; flex-basis: 100%; margin: 6px 0 0; }
+    .stage { margin-top: 26px; margin-left: -4px; margin-right: -4px; }
   }
 `;
 
